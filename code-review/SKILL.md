@@ -7,7 +7,15 @@ description: Run an extremely strict maintainability review for abstraction qual
 
 Use this skill for an unusually strict review focused on implementation quality, maintainability, abstraction quality, and codebase health.
 
+Apply this maintainability standard alongside a behavior and integration review of the full diff. Trace changed paths through their callers and contracts, check failure and edge cases, and assess whether tests cover the changed behavior. A maintainability critique alone is not a complete code review.
+
 Above all, this skill should push the reviewer to be ambitious about code structure. Do not merely identify local cleanup opportunities. Actively search for "code judo" moves, restructurings that preserve behavior while making the implementation dramatically simpler, smaller, more direct, and more elegant. Ask the user questions if you need help making tradeoffs or simplification decisions.
+
+## Review Guidelines
+
+- **Keep the design small.** Reuse existing owners, APIs, and state. Add structure only when it reduces complexity and preserves required behavior.
+- **Follow the complete behavior.** Trace real callers through authorization, execution, failure, and recovery. Check supported configurations and compatibility.
+- **Ground the findings.** Use current code, account for existing feedback, and explain the concrete impact, design tradeoffs, and validation limits.
 
 ## Core Prompt
 
@@ -132,13 +140,14 @@ When you identify a code-quality problem, prefer suggestions like:
 
 Prioritize findings in this order:
 
-1. Structural code-quality regressions
-2. Missed opportunities for dramatic simplification / code-judo restructuring
-3. Spaghetti / branching complexity increases
-4. Boundary / abstraction / type-contract problems that make the code harder to reason about
-5. File-size and decomposition concerns
-6. Modularity and abstraction issues
-7. Legibility and maintainability concerns
+1. Correctness and integration failures
+2. Structural code-quality regressions
+3. Missed opportunities for dramatic simplification / code-judo restructuring
+4. Spaghetti / branching complexity increases
+5. Boundary / abstraction / type-contract problems that make the code harder to reason about
+6. File-size and decomposition concerns
+7. Modularity and abstraction issues
+8. Legibility and maintainability concerns
 
 Do not flood the review with low-value nits if there are larger structural issues.
 Prefer a smaller number of high-conviction comments over a long list of cosmetic notes.
@@ -148,6 +157,7 @@ Prefer a smaller number of high-conviction comments over a long list of cosmetic
 Do not approve merely because behavior seems correct.
 The bar for approval is:
 
+- no known correctness or integration regression
 - no clear structural regression
 - no obvious missed opportunity to make the implementation dramatically simpler when such a path is visible
 - no unjustified file-size explosion

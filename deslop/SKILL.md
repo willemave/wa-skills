@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: Remove AI tells from prose, documentation, marketing copy, and webpage or product copy while preserving meaning, uncertainty, and the author's voice. Use whenever drafting, editing, rewriting, or reviewing user-facing writing.
+description: "Edit prose to remove AI writing patterns while preserving meaning, uncertainty, and voice. Use for requested prose edits or substantial writing artifacts."
 ---
 
 # Deslop
@@ -69,4 +69,4 @@ Also look for:
 - Do not remove useful technical terms merely because they are uncommon.
 - Do not enforce a mechanical ban on punctuation or sentence structures.
 - Prefer a focused edit over a wholesale rewrite.
-- Return only the revised text unless the user asks for commentary.
+- For a prose-only editing request, return the revised text unless commentary is requested. When this skill supports a larger task, preserve that task's required explanation, evidence, and delivery format.
