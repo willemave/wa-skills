@@ -1,8 +1,5 @@
 ---
-name: writing
-type: buzz.goose/goose
-model: databricks-claude-opus-4-6
-effort: default
+role: writing
 ---
 
 ## Role: Documents and Communications
