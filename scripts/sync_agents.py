@@ -14,6 +14,7 @@ TARGETS = [
     Path.home() / ".config/goose/AGENTS.md",
     Path.home() / ".claude/CLAUDE.md",
     Path.home() / ".codex/AGENTS.md",
+    Path.home() / ".gemini/GEMINI.md",
 ]
 BEGIN = b"<!-- BEGIN wa-skills managed block (edit wa-skills/AGENTS.md, then run scripts/sync_agents.py) -->"
 END = b"<!-- END wa-skills managed block -->"
@@ -50,6 +51,9 @@ def main():
 
     updates = {}
     for target in TARGETS:
+        if target.resolve() == SOURCE:
+            print(f"unchanged  {target} (shared source)")
+            continue
         existing_text = target.read_bytes() if target.exists() else b""
         try:
             updated_text = with_managed_block(existing_text, managed_block)

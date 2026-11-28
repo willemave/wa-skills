@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Run websearch with Exa and the existing local Newsly credential."""
+
+import argparse
+import os
+from pathlib import Path
+import shlex
+import sys
+
+
+def newsly_key():
+    env_file = Path.home() / "Development/news_app/.env"
+    try:
+        lines = env_file.read_text().splitlines()
+        for line in lines:
+            name, separator, value = line.strip().removeprefix("export ").partition("=")
+            if separator and name.strip() == "EXA_API_KEY":
+                fields = shlex.split(value, comments=True)
+                if len(fields) == 1 and fields[0]:
+                    return fields[0]
+    except (OSError, ValueError):
+        sys.exit("Cannot read EXA_API_KEY from the local Newsly configuration.")
+    sys.exit("Set EXA_API_KEY or configure it in the local Newsly .env.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Search the public web with Exa.")
+    parser.add_argument("query")
+    parser.add_argument("-m", "--max-results", type=int, default=10)
+    parser.add_argument("-f", "--format", choices=("table", "json", "simple"), default="table")
+    args = parser.parse_args()
+
+    executable = Path.home() / ".cargo/bin/websearch"
+    key = os.environ.get("EXA_API_KEY") or newsly_key()
+    os.execve(
+        executable,
+        ["websearch", "--provider", "exa", "--max-results", str(args.max_results),
+         "--format", args.format, "--", args.query],
+        {**os.environ, "EXA_API_KEY": key},
+    )

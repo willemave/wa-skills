@@ -100,11 +100,10 @@ Above all, be thorough in producing high-quality, correct code. When coding, mak
 
 # Web search
 
-Use `/Users/willem/bin/search` (`agent-search`) for all public web searches, including research, exploration, fact checks, documentation lookups, and source discovery. This launcher is configured to use only Exa.
+Use the `exa-search` command for public web searches, including research, fact checks, documentation lookups, and source discovery. It runs the `websearch` CLI with Exa.
 
 ```sh
-/Users/willem/bin/search "your search query"
-/Users/willem/bin/search search -q "your search query" -c 5 --json
+exa-search "your search query" --max-results 5 --format json
 ```
 
-Use the full command form when adding search options. Open relevant result URLs to read the source pages, and cite the sources used.
+If Exa is unavailable, report the blocker. Open relevant result URLs to read the source pages, and cite the sources used.
