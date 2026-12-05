@@ -34,7 +34,7 @@ Included skills:
 Install the CLI and sync the shared agent guidance from this checkout.
 
 ```sh
-./scripts/install_exa_search.sh
+./tools/exa-search/install.sh
 python3 scripts/sync_agents.py
 exa-search "Rust Cargo documentation" --max-results 1 --format json
 ```

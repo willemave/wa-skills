@@ -15,4 +15,4 @@ patch -d "$release" -p1 < "$script_dir/websearch-exa-0.1.1.patch"
 
 cargo install --locked --force --root "$HOME/.cargo" --path "$release"
 mkdir -p "$HOME/.local/bin"
-install -m 755 "$script_dir/exa-search" "$HOME/.local/bin/exa-search"
+install -m 755 "$script_dir/bin/exa-search" "$HOME/.local/bin/exa-search"
