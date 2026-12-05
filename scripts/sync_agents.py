@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Copy wa-skills/AGENTS.md into each agent harness's global instruction file.
+"""Install wa-skills guidance and tools for each agent harness on this machine.
 
-The copy goes between the wa-skills markers in each target file. Text outside
-the markers, such as the block that `sq agents` manages, stays as it is.
+1. Write AGENTS.md plus every tools/<name>/AGENTS.md between the wa-skills
+   markers in each harness's global instruction file. Text outside the
+   markers, such as the block that `sq agents` manages, stays as it is.
+2. Link each tools/<name>/bin/<command> into ~/.local/bin.
+3. Link each tools/<name> that has a SKILL.md into ~/.agents/skills.
 
 Usage: python3 scripts/sync_agents.py
 """
 from pathlib import Path
 import sys
 
-SOURCE = Path(__file__).resolve().parent.parent / "AGENTS.md"
+REPO = Path(__file__).resolve().parent.parent
+SOURCE = REPO / "AGENTS.md"
+TOOLS = REPO / "tools"
+BIN_DIR = Path.home() / ".local/bin"
+SKILLS_DIR = Path.home() / ".agents/skills"
 TARGETS = [
     Path.home() / ".config/goose/AGENTS.md",
     Path.home() / ".claude/CLAUDE.md",
@@ -41,12 +48,39 @@ def with_managed_block(existing_text, managed_block):
     return text_before_block + managed_block + text_after_block
 
 
+def guidance():
+    """Core AGENTS.md followed by each tool's AGENTS.md, in name order."""
+    parts = [SOURCE.read_bytes().rstrip()]
+    for snippet in sorted(TOOLS.glob("*/AGENTS.md")):
+        parts.append(snippet.read_bytes().rstrip())
+    return b"\n\n".join(parts) + b"\n"
+
+
+def tool_links():
+    """(link path, target) for every tool command and tool skill."""
+    links = [(BIN_DIR / command.name, command) for command in sorted(TOOLS.glob("*/bin/*"))]
+    links += [(SKILLS_DIR / skill.parent.name, skill.parent) for skill in sorted(TOOLS.glob("*/SKILL.md"))]
+    return links
+
+
+def sync_link(link, target):
+    """Point link at target. Replace an old symlink; never replace a real file or folder."""
+    if link.is_symlink() and link.resolve() == target:
+        print(f"unchanged  {link}")
+        return
+    if link.exists() and not link.is_symlink():
+        print(f"skipped    {link} (a real file or folder is there; remove it to link {target})")
+        return
+    link.parent.mkdir(parents=True, exist_ok=True)
+    link.unlink(missing_ok=True)
+    link.symlink_to(target)
+    print(f"linked     {link} -> {target}")
+
+
 def main():
-    source = SOURCE.read_bytes()
+    source = guidance()
     if BEGIN in source or END in source:
         sys.exit(f"{SOURCE}: contains a reserved sync marker")
-    if not source.endswith(b"\n"):
-        source += b"\n"
     managed_block = BEGIN + b"\n" + source + END
 
     updates = {}
@@ -70,6 +104,9 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(updated_text)
         print(f"updated    {target}")
+
+    for link, target in tool_links():
+        sync_link(link, target)
 
 
 if __name__ == "__main__":

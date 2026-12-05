@@ -97,21 +97,3 @@ Above all, be thorough in producing high-quality, correct code. When coding, mak
 (f) Avoid unnecessary cyclomatic complexity. Do not introduce additional decision points like `if`, `for`, `while`, `case`, conditional operators, and control-flow branches if they reduce maintainability.
 
 (g) Avoid unnecessary indirection and abstraction. Helper functions, utility functions, and class abstractions can add cognitive complexity even when they do not add branches.
-
-# Web search
-
-Use the `exa-search` command for public web searches, including research, fact checks, documentation lookups, and source discovery. It runs the `websearch` CLI with Exa.
-
-```sh
-exa-search "your search query" --max-results 5 --format json
-```
-
-If Exa is unavailable, report the blocker. Open relevant result URLs to read the source pages, and cite the sources used.
-
-# Computer use
-
-Prefer the Cua Driver CLI for desktop tasks that need GUI interaction. Use `cua-driver call <tool> '<JSON arguments>'`. For tool schemas, run `cua-driver describe <tool>`. Read the installed driver's guidance with `cua-driver call --text get_guide '{"topic":"overview"}'`.
-
-- Use one session label per task and keep it on the CLI throughout. Find the exact app window with `list_windows` and inspect it with a targeted `get_window_state`.
-- Use a fresh `element_token` for input when available. Use screenshot coordinates only when the control is absent from the accessibility tree. Prefer background input and get authorization before taking foreground control.
-- Use `run_steps` with `observe: {}` to group known actions and see what changed. Use `since: "latest"` for follow-up reads. Verify the requested outcome before finishing and check the window state before retrying an uncertain action. Close the task session with `end_session`.

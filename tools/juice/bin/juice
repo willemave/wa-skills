@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Make designed HTML pages with the Juice API (https://tryjuice.ai/llms.txt)."""
+
+import argparse
+import base64
+import json
+import mimetypes
+import os
+from pathlib import Path
+import shlex
+import sys
+import time
+import urllib.error
+import urllib.request
+
+API = "https://api.tryjuice.ai/v1"
+# The API's edge returns 403 for Python's default "Python-urllib" User-Agent.
+USER_AGENT = "juice-cli/1.0"
+POLL_INTERVAL_SECONDS = 5
+WAIT_LIMIT_SECONDS = 15 * 60
+ACTIVE_STATUSES = ("pending", "processing")
+
+
+def api_key():
+    key = os.environ.get("JUICE_API_KEY")
+    if key:
+        return key
+    env_file = Path.home() / ".env"
+    try:
+        for line in env_file.read_text().splitlines():
+            name, separator, value = line.strip().removeprefix("export ").partition("=")
+            if separator and name.strip() in ("JUICE_API_KEY", "JUICE_AI"):
+                fields = shlex.split(value, comments=True)
+                if len(fields) == 1 and fields[0]:
+                    return fields[0]
+    except FileNotFoundError:
+        pass
+    except (OSError, ValueError):
+        sys.exit("Cannot read JUICE_AI from ~/.env.")
+    sys.exit("Set JUICE_API_KEY, or JUICE_AI in ~/.env.")
+
+
+def call(method, path, body=None, raw=False):
+    request = urllib.request.Request(
+        API + path,
+        method=method,
+        data=None if body is None else json.dumps(body).encode(),
+        headers={
+            "Authorization": f"Bearer {api_key()}",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            data = response.read()
+    except urllib.error.HTTPError as error:
+        try:
+            details = json.loads(error.read())["error"]
+            message = f"{details['code']}: {details['message']}"
+            billing_url = (details.get("details") or {}).get("billing_url")
+            if billing_url:
+                message += f" (add credits at {billing_url})"
+        except (ValueError, KeyError, TypeError):
+            message = str(error)
+        sys.exit(f"Juice API {method} {path} failed with {error.code}. {message}")
+    except urllib.error.URLError as error:
+        sys.exit(f"Cannot reach Juice: {error.reason}")
+    return data if raw else json.loads(data)
+
+
+def image_url(value):
+    """Pass https and data URLs through; turn a local file into a data URL."""
+    if value.startswith(("https://", "data:")):
+        return value
+    path = Path(value).expanduser()
+    mime_type = mimetypes.guess_type(path.name)[0]
+    if not mime_type or not mime_type.startswith("image/"):
+        sys.exit(f"{value}: not an https URL, data URL or image file.")
+    return f"data:{mime_type};base64,{base64.b64encode(path.read_bytes()).decode()}"
+
+
+def wait_for(generation_id):
+    deadline = time.monotonic() + WAIT_LIMIT_SECONDS
+    job = call("GET", f"/generations/{generation_id}")
+    while job["status"] in ACTIVE_STATUSES:
+        if time.monotonic() > deadline:
+            sys.exit(f"{generation_id} is still {job['status']}. Run: juice save {generation_id}")
+        time.sleep(POLL_INTERVAL_SECONDS)
+        job = call("GET", f"/generations/{generation_id}")
+        print(f"{generation_id}: {job['status']}", file=sys.stderr)
+    return job
+
+
+def save(generation_ids, output):
+    """Wait for each generation and save its page. Returns the number that failed."""
+    failures = 0
+    output = Path(output)
+    for index, generation_id in enumerate(generation_ids, start=1):
+        job = wait_for(generation_id)
+        if job["status"] != "completed":
+            message = (job.get("error") or {}).get("message", "")
+            print(f"{generation_id}: {job['status']}. {message}", file=sys.stderr)
+            failures += 1
+            continue
+        path = output
+        if len(generation_ids) > 1:
+            path = output.with_name(f"{output.stem}-{index}{output.suffix}")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(call("GET", f"/generations/{generation_id}/html", raw=True))
+        print(json.dumps({"id": generation_id, "title": job.get("title"), "file": str(path)}))
+    return failures
+
+
+def generate(args):
+    body = {"prompt": args.prompt}
+    if args.image:
+        body["images"] = [image_url(value) for value in args.image]
+    if args.reference:
+        body["reference_ids"] = args.reference
+    if args.count > 1:
+        body["count"] = args.count
+    if args.model:
+        body["model"] = args.model
+    created = call("POST", "/generations", body)
+    jobs = created["data"] if created.get("object") == "list" else [created]
+    generation_ids = [job["id"] for job in jobs]
+    print(f"Started {' '.join(generation_ids)}. A page takes about 1 to 3 minutes.", file=sys.stderr)
+    if args.no_wait:
+        print(json.dumps({"ids": generation_ids}))
+        return 0
+    return save(generation_ids, args.output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Make designed HTML pages with Juice.")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    generate_parser = commands.add_parser("generate", help="Make a page and save it as HTML.")
+    generate_parser.add_argument("prompt")
+    generate_parser.add_argument("-o", "--output", default="juice.html",
+                                 help="With --count, files are named juice-1.html, juice-2.html, ...")
+    generate_parser.add_argument("-i", "--image", action="append",
+                                 help="Logo, photo or screenshot: https URL, data URL or local file. Up to 4.")
+    generate_parser.add_argument("-r", "--reference", action="append",
+                                 help="Id of a finished generation to build on. Up to 5.")
+    generate_parser.add_argument("-n", "--count", type=int, default=1, choices=range(1, 5),
+                                 help="Number of designs to make, 1 to 4.")
+    generate_parser.add_argument("-m", "--model", help="Model id, for example juice-latest.")
+    generate_parser.add_argument("--no-wait", action="store_true", help="Print the ids and exit.")
+
+    save_parser = commands.add_parser("save", help="Wait for generations and save their pages.")
+    save_parser.add_argument("ids", nargs="+")
+    save_parser.add_argument("-o", "--output", default="juice.html")
+
+    for name, help_text in (("get", "Show a generation as JSON."),
+                            ("share", "Make a public link to a page."),
+                            ("cancel", "Cancel a generation."),
+                            ("delete", "Delete a generation and its hosted images.")):
+        commands.add_parser(name, help=help_text).add_argument("id")
+    commands.add_parser("list", help="List recent generations.")
+    commands.add_parser("me", help="Show the API key's account and limits.")
+
+    args = parser.parse_args()
+    if args.command == "generate":
+        sys.exit(generate(args))
+    if args.command == "save":
+        sys.exit(save(args.ids, args.output))
+
+    requests = {
+        "get": lambda: ("GET", f"/generations/{args.id}"),
+        "share": lambda: ("POST", f"/generations/{args.id}/share"),
+        "cancel": lambda: ("POST", f"/generations/{args.id}/cancel"),
+        "delete": lambda: ("DELETE", f"/generations/{args.id}"),
+        "list": lambda: ("GET", "/generations"),
+        "me": lambda: ("GET", "/me"),
+    }
+    method, path = requests[args.command]()
+    print(json.dumps(call(method, path, {} if method == "POST" else None), indent=2))
+
+
+if __name__ == "__main__":
+    main()

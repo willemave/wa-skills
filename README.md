@@ -29,16 +29,33 @@ Included skills:
 - `workflow-from-chats`
 - `writing-assistant`
 
-## Exa web search
+## Agent guidance and CLI tools
 
-Install the CLI and sync the shared agent guidance from this checkout.
+`AGENTS.md` holds the core guidance. Each folder under `tools/` adds one CLI:
+
+| Tool | What agents use it for | Install |
+|---|---|---|
+| `tools/exa-search` | Public web search through Exa | `./tools/exa-search/install.sh` builds the patched `websearch` crate |
+| `tools/researchbuddy` | Long, source-backed research runs | `brew tap willemave/researchbuddy && brew install researchbuddy` |
+| `tools/juice` | Designed HTML pages from a brief (Juice API) | none; needs `JUICE_AI` in `~/.env` |
+| `tools/surf` | The user's logged-in Chrome | `./tools/surf/install.sh`, then load the extension it prints |
+| `tools/cua-driver` | Native desktop apps | Cua Driver app |
+
+A tool folder can hold:
+
+- `AGENTS.md`: short guidance that goes into every agent's global instructions.
+- `bin/<command>`: a script we maintain here, linked into `~/.local/bin`.
+- `SKILL.md`: detailed instructions loaded on demand; the folder is linked into `~/.agents/skills`.
+- `install.sh`: setup for a tool that lives outside this repo.
+
+After you change any of these, run this from the main checkout (`~/Development/wa-skills`). The links point at the checkout you run it from, so a worktree's links break when the worktree is removed.
 
 ```sh
-./tools/exa-search/install.sh
 python3 scripts/sync_agents.py
-exa-search "Rust Cargo documentation" --max-results 1 --format json
 ```
 
-The installer builds crates.io `websearch` 0.1.1 with a patch for the Exa API response and result limit. The `exa-search` launcher uses `EXA_API_KEY` from the environment or reads it from the local Newsly `.env` at invocation.
+It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`, then links the tool commands and skills. It never replaces a real file or folder with a link; it prints `skipped` instead.
 
-The sync script copies `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`.
+The `exa-search` launcher uses `EXA_API_KEY` from the environment or reads it from the local Newsly `.env`. The installer builds crates.io `websearch` 0.1.1 with a patch for the Exa API response and result limit.
+
+The old exa-search installer copied the launcher into `~/.local/bin`. On a machine set up that way, delete `~/.local/bin/exa-search` once so the sync can link it.
