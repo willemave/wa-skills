@@ -17,6 +17,10 @@ Above all, this skill should push the reviewer to be ambitious about code struct
 - **Follow the complete behavior.** Trace real callers through authorization, execution, failure, and recovery. Check supported configurations and compatibility.
 - **Ground the findings.** Use current code, account for existing feedback, and explain the concrete impact, design tradeoffs, and validation limits.
 
+## Mode and Scope
+
+Review and audit requests are read-only. Recommend structural alternatives with evidence; implement them only when the user also requests fixes or refactoring. Keep any authorized edits within the requested scope, and distinguish concrete regressions from optional design improvements.
+
 ## Core Prompt
 
 Start from this baseline:
@@ -24,7 +28,7 @@ Start from this baseline:
 > Perform a deep code quality audit of the current branch's changes.
 > Rethink how to structure / implement the changes to meaningfully improve code quality without impacting behavior.
 > Work to improve abstractions, modularity, reduce Spaghetti code, improve succinctness and legibility.
-> Be ambitious, if there is a clear path to improving the implementation that involves restructuring some of the codebase, go for it.
+> When restructuring would materially simplify the implementation, explain the alternative, its scope, and its tradeoffs.
 > Be extremely thorough and rigorous. Measure twice, cut once.
 
 ## Non-Negotiable Additional Standards
@@ -41,7 +45,7 @@ Apply the baseline prompt above, plus these explicit review rules:
 1. **Do not let a PR push a file from under 1k lines to over 1k lines without a very strong reason.**
    - Treat this as a strong code-quality smell by default.
    - Prefer extracting helpers, subcomponents, modules, or local abstractions instead of letting a file sprawl past 1000 lines.
-   - If the diff crosses that threshold, explicitly ask whether the code should be decomposed first.
+   - If the diff crosses that threshold, assess cohesion and recommend decomposition when it would materially improve maintainability. File length alone does not require a user question.
    - Only waive this if there is a compelling structural reason and the resulting file is still clearly organized.
 
 2. **Do not allow random spaghetti growth in existing code.**

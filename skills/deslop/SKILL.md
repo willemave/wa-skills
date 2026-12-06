@@ -1,11 +1,11 @@
 ---
 name: deslop
-description: "Edit prose to remove AI writing patterns while preserving meaning, uncertainty, and voice. Use for requested prose edits or substantial writing artifacts."
+description: "Edit prose to remove AI writing patterns while preserving meaning, uncertainty, and voice. Use for requested prose edits or substantial writing artifacts, not ordinary conversational answers."
 ---
 
 # Deslop
 
-Remove AI patterns without making the writing sterile or changing what the author means.
+Remove AI patterns without making the writing sterile or changing what the author means. Apply this skill to the requested prose; it does not authorize changes to visual design or application behavior.
 
 ## Process
 
@@ -34,16 +34,9 @@ Look for:
 - AI vocabulary such as "delve," "landscape," "seamless," "robust," "unlock," "pivotal," "tapestry," "testament," and "game-changer."
 - Abstract technical metaphors where a plain concrete word would work.
 
-## UI and product-copy smells
+## Product copy
 
-Also look for:
-
-- Monospaced labels or counters used as personality.
-- Generic "Step N" headings.
-- Decorative metadata, live-status language, and animated status dots.
-- Repeated pill badges or identical tinted outline buttons.
-- Dark rounded cards, thin neon borders, grid backgrounds, glass panels, and green or cyan glow used without a product reason.
-- Copy that describes a feeling instead of telling the user what happened or what to do.
+Use concrete language that tells the user what happened or what to do. Preserve useful labels and status information. Styling, layout, and component choices are outside this skill's scope.
 
 ## Rewrite rules
 
@@ -70,3 +63,4 @@ Also look for:
 - Do not enforce a mechanical ban on punctuation or sentence structures.
 - Prefer a focused edit over a wholesale rewrite.
 - For a prose-only editing request, return the revised text unless commentary is requested. When this skill supports a larger task, preserve that task's required explanation, evidence, and delivery format.
+- For a review, report findings without rewriting unless the user also asked for edits.
