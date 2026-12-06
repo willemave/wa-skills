@@ -7,7 +7,7 @@
 2. Run scripts/install_rust.sh and every tools/<name>/install.sh. Each one
    installs a third-party dependency only when it is missing.
 3. Build the Rust workspace and link each tools/<name> binary into ~/.local/bin.
-4. Link each skill folder (<name>/SKILL.md or tools/<name>/SKILL.md) into
+4. Link each skill folder (skills/<name> or tools/<name>, with a SKILL.md) into
    ~/.agents/skills.
 
 Usage: python3 scripts/sync_agents.py
@@ -20,6 +20,7 @@ import sys
 REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "AGENTS.md"
 TOOLS = REPO / "tools"
+SKILLS = REPO / "skills"
 BIN_DIR = Path.home() / ".local/bin"
 SKILLS_DIR = Path.home() / ".agents/skills"
 TARGETS = [
@@ -73,7 +74,7 @@ def tool_links():
     """(link path, target) for every tool command and every skill."""
     binaries = [manifest.parent.name for manifest in sorted(TOOLS.glob("*/Cargo.toml"))]
     links = [(BIN_DIR / name, REPO / "target/release" / name) for name in binaries]
-    skills = sorted(REPO.glob("*/SKILL.md")) + sorted(TOOLS.glob("*/SKILL.md"))
+    skills = sorted(SKILLS.glob("*/SKILL.md")) + sorted(TOOLS.glob("*/SKILL.md"))
     links += [(SKILLS_DIR / skill.parent.name, skill.parent) for skill in skills]
     return links
 

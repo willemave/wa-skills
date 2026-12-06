@@ -1,34 +1,10 @@
 # Wave Skills
 
-This directory contains a curated set of Willem's custom Codex skills, copied
-from local machine skill roots so they can be checked in and shared.
+Willem's shared agent skills, guidance and CLI tools.
 
-Copied sources:
+## Skills
 
-- `/Users/willem/.agents/skills`
-- `/Users/willem/Development/news_app/.agents/skills`
-
-Excluded sources:
-
-- `/Users/willem/.agents/skills/.system`
-- bundled/plugin cache skills under `/Users/willem/.codex/plugins/cache`
-
-The folders here are intended to remain installable as ordinary Codex skill
-directories, with each skill rooted at `<skill-name>/SKILL.md`.
-
-Included skills:
-
-- `brainstorming`
-- `cleanup`
-- `code-review`
-- `fix-ci`
-- `fix-merge-conflicts`
-- `grill-me`
-- `hand-compute`
-- `verify-this`
-- `workflow-from-chats`
-- `writing-assistant`
-- `design-taste`: taste, inspiration, Juice directions and critique for visual work
+Each skill is a folder at `skills/<name>/SKILL.md`. A skill that documents a CLI sits with its tool, at `tools/<name>/SKILL.md`. Edit skills here; the sync links each folder into `~/.agents/skills`, which Codex and Claude Code read.
 
 ## Agent guidance and CLI tools
 
@@ -67,4 +43,4 @@ After you change any tool, run `./scripts/check.sh` (format, clippy, tests). The
 python3 scripts/sync_agents.py
 ```
 
-It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`. Then it runs `scripts/install_rust.sh` and every `tools/<name>/install.sh`, which install Rust, Codex, surf, Cua Driver and researchbuddy only when they are missing, and print any step left for a person (the surf Chrome extension, Cua Driver permissions, `codex login`). Then it runs `cargo build --release` and links each Rust tool from `target/release` into `~/.local/bin`, and each skill folder (`<name>/SKILL.md` and `tools/<name>/SKILL.md`) into `~/.agents/skills`. It never replaces a real file or folder with a link; it prints `skipped` instead.
+It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`. Then it runs `scripts/install_rust.sh` and every `tools/<name>/install.sh`, which install Rust, Codex, surf, Cua Driver and researchbuddy only when they are missing, and print any step left for a person (the surf Chrome extension, Cua Driver permissions, `codex login`). Then it runs `cargo build --release` and links each Rust tool from `target/release` into `~/.local/bin`, and each skill folder (`skills/<name>` and `tools/<name>`, when it has a `SKILL.md`) into `~/.agents/skills`. It never replaces a real file or folder with a link; it prints `skipped` instead.
