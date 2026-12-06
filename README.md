@@ -41,16 +41,16 @@ Included skills:
 | `tools/reddit-cli` | Search and read Reddit | Rust, this repo |
 | `tools/juice` | Designed HTML pages from a brief (Juice API) | Rust, this repo |
 | `tools/codex-image` | Raster images on the ChatGPT subscription (runs `codex exec`) | Rust, this repo; needs `codex login` with ChatGPT |
-| `tools/researchbuddy` | Long, source-backed research runs | `brew tap willemave/researchbuddy && brew install researchbuddy` |
-| `tools/surf` | The user's logged-in Chrome | `./tools/surf/install.sh`, then load the extension it prints |
-| `tools/cua-driver` | Native desktop apps | Cua Driver app |
+| `tools/researchbuddy` | Long, source-backed research runs | Homebrew tap `willemave/researchbuddy` |
+| `tools/surf` | The user's logged-in Chrome | npm `surf-cli`; load the Chrome extension it prints |
+| `tools/cua-driver` | Native desktop apps | Cua Driver installer; grant its macOS permissions |
 
 A tool folder can hold:
 
 - `AGENTS.md`: short guidance that goes into every agent's global instructions.
 - `Cargo.toml` and `src/`: a Rust CLI in this repo's workspace. Its binary has the folder's name.
 - `SKILL.md`: detailed instructions loaded on demand; the folder is linked into `~/.agents/skills`.
-- `install.sh`: setup for a tool that lives outside this repo.
+- `install.sh`: installs a third-party dependency when its command is missing. The sync runs every one.
 
 The Rust tools share `crates/wa-tool`: credential lookup, one HTTP agent, API error messages, and small output helpers. Each tool looks for its keys in the environment, then `~/.env`, then `~/Development/news_app/.env`:
 
@@ -67,4 +67,4 @@ After you change any tool, run `./scripts/check.sh` (format, clippy, tests). The
 python3 scripts/sync_agents.py
 ```
 
-It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`. Then it runs `cargo build --release` and links each Rust tool from `target/release` into `~/.local/bin`, and each skill folder (`<name>/SKILL.md` and `tools/<name>/SKILL.md`) into `~/.agents/skills`. It never replaces a real file or folder with a link; it prints `skipped` instead.
+It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`. Then it runs `scripts/install_rust.sh` and every `tools/<name>/install.sh`, which install Rust, Codex, surf, Cua Driver and researchbuddy only when they are missing, and print any step left for a person (the surf Chrome extension, Cua Driver permissions, `codex login`). Then it runs `cargo build --release` and links each Rust tool from `target/release` into `~/.local/bin`, and each skill folder (`<name>/SKILL.md` and `tools/<name>/SKILL.md`) into `~/.agents/skills`. It never replaces a real file or folder with a link; it prints `skipped` instead.

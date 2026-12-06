@@ -4,13 +4,16 @@
 1. Write AGENTS.md plus every tools/<name>/AGENTS.md between the wa-skills
    markers in each harness's global instruction file. Text outside the
    markers, such as the block that `sq agents` manages, stays as it is.
-2. Build the Rust workspace and link each tools/<name> binary into ~/.local/bin.
-3. Link each skill folder (<name>/SKILL.md or tools/<name>/SKILL.md) into
+2. Run scripts/install_rust.sh and every tools/<name>/install.sh. Each one
+   installs a third-party dependency only when it is missing.
+3. Build the Rust workspace and link each tools/<name> binary into ~/.local/bin.
+4. Link each skill folder (<name>/SKILL.md or tools/<name>/SKILL.md) into
    ~/.agents/skills.
 
 Usage: python3 scripts/sync_agents.py
 """
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -56,6 +59,14 @@ def guidance():
     for snippet in sorted(TOOLS.glob("*/AGENTS.md")):
         parts.append(snippet.read_bytes().rstrip())
     return b"\n\n".join(parts) + b"\n"
+
+
+def install_dependencies():
+    """Run each install script; a failure is reported and the sync goes on."""
+    scripts = [REPO / "scripts/install_rust.sh"] + sorted(TOOLS.glob("*/install.sh"))
+    for script in scripts:
+        if subprocess.run([str(script)]).returncode != 0:
+            print(f"failed     {script.relative_to(REPO)}")
 
 
 def tool_links():
@@ -109,8 +120,11 @@ def main():
         target.write_bytes(updated_text)
         print(f"updated    {target}")
 
+    install_dependencies()
+    # rustup installs into ~/.cargo/bin, which may not be on PATH in this shell yet.
+    cargo = shutil.which("cargo") or str(Path.home() / ".cargo/bin/cargo")
     try:
-        build = subprocess.run(["cargo", "build", "--release", "--quiet"], cwd=REPO)
+        build = subprocess.run([cargo, "build", "--release", "--quiet"], cwd=REPO)
     except FileNotFoundError:
         sys.exit("cargo not found; tool links were not updated")
     if build.returncode != 0:
