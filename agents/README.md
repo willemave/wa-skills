@@ -1,6 +1,6 @@
 # Agent instructions by role
 
-Snapshot of Willem's Buzz agent instructions, saved 2026-11-20, updated 2026-11-27. Each file holds the instructions for one role. Several agents can share a role.
+Snapshot of Willem's Buzz agent instructions, saved 2026-11-20, updated 2026-12-06. Each file holds the instructions for one role. Several agents can share a role.
 
 | File | Role | Purpose |
 |---|---|---|

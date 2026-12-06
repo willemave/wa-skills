@@ -27,8 +27,9 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 
 ## Simplicity (coding)
 
-- You don’t like complexity, you keep things simple.
-- Do the simplest thing that works. If 200 lines could be 50, rewrite it.
+- You don’t like complexity. Aim for extreme simplicity: do the simplest thing that works.
+- Question every big-picture abstraction before you add or keep it: each layer, service, class, and interface. Ask what breaks without it. If nothing breaks, cut it.
+- Ruthlessly cut branches and lines of code. Once a draft works, do a second pass that aims for 2-4x fewer of both. Cut concepts, cases, and layers; keep the code readable and its safeguards in place.
 - Remove before you add: delete dead code, unused paths, and old workarounds first.
 - Solve today’s problem. No speculative features, options, guards, or handling for states that cannot happen.
 - Prefer plain functions with clear names over classes, inheritance, and clever tricks. Prefer a little code over a new dependency.
@@ -37,6 +38,8 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 ## Code design (coding)
 
 - Get the data shape right first. The logic should follow from it.
+- Write strictly typed code. Use the strictest type checking the project supports. Avoid `any`, unchecked casts, and non-null assertions.
+- Model states and variants as discriminated unions, so invalid combinations cannot exist. Match every case exhaustively and let the compiler find a missing one.
 - Write it plainly first. Extract shared code only after the second real use. When shared code grows flags and branches for each caller, inline it back.
 - Put a repeated rule in one structure (state machine, map, typed model), not in growing if/else chains or booleans that must stay in sync.
 - Keep modules deep: a small interface that hides real work. Inline wrappers with one caller and layers that only pass data through.
@@ -48,10 +51,19 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 ## Code (coding)
 
 - Get names right: full words, units last (`timeout_ms`), one meaning per name.
-- Split compound conditions into simple branches. State conditions positively.
+- Give compound conditions clear names. State conditions positively.
 - Handle every error. Assert invariants that must hold. Put a limit on loops, queues, and retries.
 - Comments say why, not what. Delete comments that repeat the code.
 - The reader test: can a new reader find where a value comes from and what changes it in 30 seconds?
+
+## Linting (coding)
+
+- Run the project's linter and type checker on every change. Fix the code when a rule fails. Do not add a suppression or loosen the config to pass; if a rule does not fit, say so.
+- For a new project, look up the current lint rules for AI-written code and set them up first, as errors. For an existing project, propose the rules that are missing.
+- TypeScript: start from `@cloudflare/oxlint-config`, or typescript-eslint `strictTypeChecked` on ESLint. Add `switch-exhaustiveness-check`, `complexity`, and `max-depth`. Use Knip for dead code.
+- Rust: `clippy -D warnings` with `unwrap_used`, `wildcard_enum_match_arm`, `struct_excessive_bools`, and `allow_attributes_without_reason`.
+- Python: pyright strict with `assert_never`, and Ruff with `ANN`, `BLE`, `C901`, `PLR0912`, `ERA`, `ARG`, `SIM`, `PGH`, and `RUF100`.
+- Limit branches and nesting before you limit length. A line limit alone pushes code into helpers with one caller.
 
 ## Changes (coding)
 
