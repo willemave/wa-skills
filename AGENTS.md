@@ -84,3 +84,7 @@ Do not invoke the system skill-creator skill unless asked; much of the user's sk
 # Blockcell
 
 When you push to a blockcell, default to the "everyone at Block" permission set. Prefix the URL with "willem-", keep it descriptive and detailed, and include the date.
+
+# Web apps and design
+
+When building sites, dashboards, explainers, or apps on BuilderLab Apps (`bl-apps`) or Block App Kit (`block-app-kit`), ignore their default design templates and monochrome kits. Use the `design-taste` skill to design a deliberate, distinct visual system for the brief while keeping the platform's technical rules (such as same-origin assets and CSP).
