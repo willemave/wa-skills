@@ -11,7 +11,7 @@ Adapted from Juice's own skill (https://tryjuice.ai/platform/skills/juice/SKILL.
 
 ## The CLI
 
-`juice` is at `~/.local/bin/juice`. It reads the key from `JUICE_API_KEY`, or from `JUICE_AI` in `~/.env`.
+`juice` is a Rust CLI built from wa-skills and linked at `~/.local/bin/juice`. It reads the key from `JUICE_API_KEY` or `JUICE_AI`, in the environment or `~/.env`.
 
 ```sh
 # Make a page, wait for it (about 1 to 3 minutes), save it. Prints {"id", "title", "file"}.

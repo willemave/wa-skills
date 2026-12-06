@@ -4,12 +4,13 @@
 1. Write AGENTS.md plus every tools/<name>/AGENTS.md between the wa-skills
    markers in each harness's global instruction file. Text outside the
    markers, such as the block that `sq agents` manages, stays as it is.
-2. Link each tools/<name>/bin/<command> into ~/.local/bin.
+2. Build the Rust workspace and link each tools/<name> binary into ~/.local/bin.
 3. Link each tools/<name> that has a SKILL.md into ~/.agents/skills.
 
 Usage: python3 scripts/sync_agents.py
 """
 from pathlib import Path
+import subprocess
 import sys
 
 REPO = Path(__file__).resolve().parent.parent
@@ -58,7 +59,8 @@ def guidance():
 
 def tool_links():
     """(link path, target) for every tool command and tool skill."""
-    links = [(BIN_DIR / command.name, command) for command in sorted(TOOLS.glob("*/bin/*"))]
+    binaries = [manifest.parent.name for manifest in sorted(TOOLS.glob("*/Cargo.toml"))]
+    links = [(BIN_DIR / name, REPO / "target/release" / name) for name in binaries]
     links += [(SKILLS_DIR / skill.parent.name, skill.parent) for skill in sorted(TOOLS.glob("*/SKILL.md"))]
     return links
 
@@ -105,6 +107,12 @@ def main():
         target.write_bytes(updated_text)
         print(f"updated    {target}")
 
+    try:
+        build = subprocess.run(["cargo", "build", "--release", "--quiet"], cwd=REPO)
+    except FileNotFoundError:
+        sys.exit("cargo not found; tool links were not updated")
+    if build.returncode != 0:
+        sys.exit("cargo build failed; tool links were not updated")
     for link, target in tool_links():
         sync_link(link, target)
 

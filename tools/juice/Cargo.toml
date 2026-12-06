@@ -1,0 +1,12 @@
+[package]
+name = "juice"
+description = "Make designed HTML pages with the Juice API."
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+wa-tool.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+base64.workspace = true

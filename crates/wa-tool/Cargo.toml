@@ -1,0 +1,9 @@
+[package]
+name = "wa-tool"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+ureq.workspace = true
