@@ -207,19 +207,9 @@ impl Juice {
                 failures += 1;
                 continue;
             }
-            let path = numbered_path(output, index + 1, ids.len());
+            let path = wa_tool::numbered_path(output, index + 1, ids.len());
             let html = self.get_text(&format!("/generations/{id}/html"));
-            if let Some(parent) = path
-                .parent()
-                .filter(|parent| !parent.as_os_str().is_empty())
-            {
-                std::fs::create_dir_all(parent).unwrap_or_else(|error| {
-                    wa_tool::fail(format!("Cannot create {}: {error}", parent.display()))
-                });
-            }
-            std::fs::write(&path, html).unwrap_or_else(|error| {
-                wa_tool::fail(format!("Cannot write {}: {error}", path.display()))
-            });
+            wa_tool::write_file(&path, html.as_bytes());
             println!(
                 "{}",
                 json!({ "id": id, "title": job["title"], "file": path.display().to_string() })
@@ -227,19 +217,6 @@ impl Juice {
         }
         failures
     }
-}
-
-/// `page.html` for one file; `page-1.html`, `page-2.html`, ... for several.
-fn numbered_path(output: &Path, number: usize, total: usize) -> PathBuf {
-    if total == 1 {
-        return output.to_path_buf();
-    }
-    let stem = output.file_stem().unwrap_or_default().to_string_lossy();
-    let name = match output.extension() {
-        Some(extension) => format!("{stem}-{number}.{}", extension.to_string_lossy()),
-        None => format!("{stem}-{number}"),
-    };
-    output.with_file_name(name)
 }
 
 /// Pass https and data URLs through; turn a local image file into a data URL.
@@ -269,21 +246,4 @@ fn image_url(value: &str) -> String {
         "data:{mime_type};base64,{}",
         base64::engine::general_purpose::STANDARD.encode(bytes)
     )
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn numbers_files_only_for_several() {
-        assert_eq!(
-            numbered_path(Path::new("out/page.html"), 1, 1),
-            PathBuf::from("out/page.html")
-        );
-        assert_eq!(
-            numbered_path(Path::new("out/page.html"), 2, 3),
-            PathBuf::from("out/page-2.html")
-        );
-    }
 }

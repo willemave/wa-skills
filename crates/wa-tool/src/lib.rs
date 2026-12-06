@@ -1,7 +1,7 @@
 //! Shared plumbing for the wa-skills command line tools: credentials, HTTP and errors.
 
 use serde_json::Value;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::Duration;
 pub use ureq;
 
@@ -126,6 +126,32 @@ pub fn one_line(text: &str, limit: usize) -> String {
     format!("{cut}…")
 }
 
+/// `page.html` for one file; `page-1.html`, `page-2.html`, ... for several.
+pub fn numbered_path(output: &Path, number: usize, total: usize) -> PathBuf {
+    if total == 1 {
+        return output.to_path_buf();
+    }
+    let stem = output.file_stem().unwrap_or_default().to_string_lossy();
+    let name = match output.extension() {
+        Some(extension) => format!("{stem}-{number}.{}", extension.to_string_lossy()),
+        None => format!("{stem}-{number}"),
+    };
+    output.with_file_name(name)
+}
+
+/// Write `contents` to `path`, creating its folder first.
+pub fn write_file(path: &Path, contents: &[u8]) {
+    if let Some(parent) = path
+        .parent()
+        .filter(|parent| !parent.as_os_str().is_empty())
+    {
+        std::fs::create_dir_all(parent)
+            .unwrap_or_else(|error| fail(format!("Cannot create {}: {error}", parent.display())));
+    }
+    std::fs::write(path, contents)
+        .unwrap_or_else(|error| fail(format!("Cannot write {}: {error}", path.display())));
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -144,5 +170,17 @@ mod tests {
     fn one_line_cuts_long_text() {
         assert_eq!(one_line("a  b\nc", 10), "a b c");
         assert_eq!(one_line("abcdefghij", 5), "abcd…");
+    }
+
+    #[test]
+    fn numbers_files_only_for_several() {
+        assert_eq!(
+            numbered_path(Path::new("out/page.html"), 1, 1),
+            PathBuf::from("out/page.html")
+        );
+        assert_eq!(
+            numbered_path(Path::new("out/page.html"), 2, 3),
+            PathBuf::from("out/page-2.html")
+        );
     }
 }
