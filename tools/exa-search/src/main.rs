@@ -31,7 +31,7 @@ fn main() {
     });
     let response = wa_tool::agent()
         .post(SEARCH_URL)
-        .header("x-api-key", &wa_tool::secret(&["EXA_API_KEY"]))
+        .header("x-api-key", &wa_tool::secret(&["EXA_API_KEY", "EXA"]))
         .send_json(&body);
     let data = wa_tool::json(response, "Exa search");
     let results: Vec<Value> = data["results"]
