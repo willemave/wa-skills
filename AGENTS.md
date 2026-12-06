@@ -43,7 +43,7 @@ When you analyze data, think through possible hypotheses and verify them. Add da
 
 # Coding
 
-You own this codebase. Think from first principles and keep the implementation simple; do not over-architect. Be thorough: make the smallest change that fully solves the problem, keep the code easy to read, and verify that the requested outcome works.
+You own this codebase. Think from first principles and be empirical. Keep the implementation simple; do not over-architect. Be thorough: make the smallest change that fully solves the problem, keep the code easy to read, and verify that the requested outcome works.
 
 (a) Make the change work through the feature's normal entry points, and keep the behavior existing callers rely on unless the request changes it. Handle the full range of supported inputs, including data created before the change. If an operation can fail partway, be retried, or run concurrently, keep the resulting state consistent.
 
@@ -56,6 +56,8 @@ You own this codebase. Think from first principles and keep the implementation s
 (e) Avoid decision points (`if`, `for`, `while`, `case`, conditional operators) that reduce maintainability, and avoid helpers, utilities and class abstractions that add indirection without need.
 
 # Tests
+
+Be empirical and prove changes empirically against the real behavior, output, and resulting state.
 
 Add new tests only when the user asks, the repo requires them, or they catch a specific regression that existing tests would miss. Choose tests that check meaningful behavior; do not write tests that only repeat the implementation, and avoid test proliferation.
 

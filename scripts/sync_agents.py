@@ -10,8 +10,9 @@
 4. Link each skill folder (skills/<name> or tools/<name>, with a SKILL.md) into
    ~/.agents/skills.
 
-Usage: python3 scripts/sync_agents.py
+Usage: python3 scripts/sync_agents.py [--exclude TOOL ...]
 """
+import argparse
 from pathlib import Path
 import shutil
 import subprocess
@@ -54,27 +55,42 @@ def with_managed_block(existing_text, managed_block):
     return text_before_block + managed_block + text_after_block
 
 
-def guidance():
+def guidance(excluded):
     """Core AGENTS.md followed by each tool's AGENTS.md, in name order."""
     parts = [SOURCE.read_bytes().rstrip()]
     for snippet in sorted(TOOLS.glob("*/AGENTS.md")):
+        if snippet.parent.name in excluded:
+            continue
         parts.append(snippet.read_bytes().rstrip())
     return b"\n\n".join(parts) + b"\n"
 
 
-def install_dependencies():
+def install_dependencies(excluded):
     """Run each install script; a failure is reported and the sync goes on."""
-    scripts = [REPO / "scripts/install_rust.sh"] + sorted(TOOLS.glob("*/install.sh"))
+    scripts = [REPO / "scripts/install_rust.sh"] + [
+        s for s in sorted(TOOLS.glob("*/install.sh")) if s.parent.name not in excluded
+    ]
     for script in scripts:
         if subprocess.run([str(script)]).returncode != 0:
             print(f"failed     {script.relative_to(REPO)}")
 
 
-def tool_links():
-    """(link path, target) for every tool command and every skill."""
-    binaries = [manifest.parent.name for manifest in sorted(TOOLS.glob("*/Cargo.toml"))]
+def rust_binaries(excluded):
+    """Names of non-excluded Rust tool crates under tools/."""
+    return [
+        manifest.parent.name
+        for manifest in sorted(TOOLS.glob("*/Cargo.toml"))
+        if manifest.parent.name not in excluded
+    ]
+
+
+def tool_links(excluded):
+    """(link path, target) for every non-excluded tool command and every skill."""
+    binaries = rust_binaries(excluded)
     links = [(BIN_DIR / name, REPO / "target/release" / name) for name in binaries]
-    skills = sorted(SKILLS.glob("*/SKILL.md")) + sorted(TOOLS.glob("*/SKILL.md"))
+    skills = sorted(SKILLS.glob("*/SKILL.md")) + [
+        s for s in sorted(TOOLS.glob("*/SKILL.md")) if s.parent.name not in excluded
+    ]
     links += [(SKILLS_DIR / skill.parent.name, skill.parent) for skill in skills]
     return links
 
@@ -94,7 +110,17 @@ def sync_link(link, target):
 
 
 def main():
-    source = guidance()
+    parser = argparse.ArgumentParser(description="Sync wa-skills guidance, tools, and skills.")
+    parser.add_argument(
+        "--exclude",
+        nargs="*",
+        default=[],
+        help="Tool folder names under tools/ to skip (e.g. x-cli reddit-cli juice).",
+    )
+    args = parser.parse_args()
+    excluded = set(args.exclude)
+
+    source = guidance(excluded)
     if BEGIN in source or END in source:
         sys.exit(f"{SOURCE}: contains a reserved sync marker")
     managed_block = BEGIN + b"\n" + source + END
@@ -121,16 +147,22 @@ def main():
         target.write_bytes(updated_text)
         print(f"updated    {target}")
 
-    install_dependencies()
+    install_dependencies(excluded)
     # rustup installs into ~/.cargo/bin, which may not be on PATH in this shell yet.
     cargo = shutil.which("cargo") or str(Path.home() / ".cargo/bin/cargo")
-    try:
-        build = subprocess.run([cargo, "build", "--release", "--quiet"], cwd=REPO)
-    except FileNotFoundError:
-        sys.exit("cargo not found; tool links were not updated")
-    if build.returncode != 0:
-        sys.exit("cargo build failed; tool links were not updated")
-    for link, target in tool_links():
+    binaries = rust_binaries(excluded)
+    if binaries:
+        cmd = [cargo, "build", "--release", "--quiet"]
+        if excluded:
+            for name in binaries:
+                cmd += ["-p", name]
+        try:
+            build = subprocess.run(cmd, cwd=REPO)
+        except FileNotFoundError:
+            sys.exit("cargo not found; tool links were not updated")
+        if build.returncode != 0:
+            sys.exit("cargo build failed; tool links were not updated")
+    for link, target in tool_links(excluded):
         sync_link(link, target)
 
 
