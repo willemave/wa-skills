@@ -55,11 +55,16 @@ impl Aspect {
 
 fn main() {
     let args = Args::parse();
-    for image in &args.image {
-        if !image.is_file() {
-            wa_tool::fail(format!("{}: no such image file.", image.display()));
-        }
-    }
+    // Codex runs in a temp folder, so pass references as absolute paths.
+    let references: Vec<PathBuf> = args
+        .image
+        .iter()
+        .map(|image| {
+            image
+                .canonicalize()
+                .unwrap_or_else(|error| wa_tool::fail(format!("{}: {error}", image.display())))
+        })
+        .collect();
     require_subscription_login();
 
     let workdir = std::env::temp_dir().join(format!("codex-image-{}", std::process::id()));
@@ -70,29 +75,35 @@ fn main() {
         "Generating {} image(s) with Codex. This takes about 1 minute per image.",
         args.count
     );
-    let run = run_codex(&prompt(&args), &args.image, &workdir);
+    let run = run_codex(&prompt(&args), &references, &workdir);
     let _ = std::fs::remove_dir_all(&workdir);
 
-    let images = generated_images(&run.thread_id);
+    let images = match &run.thread_id {
+        Some(thread_id) => generated_images(thread_id),
+        None => vec![],
+    };
     if images.is_empty() {
         wa_tool::fail(format!(
-            "Codex made no image (thread {}). Its last message: {}\n{}",
-            run.thread_id,
+            "Codex made no image ({}). Thread: {}. Last message: {}\n{}",
+            run.outcome,
+            run.thread_id.as_deref().unwrap_or("none"),
             run.last_message,
-            tail(&run.stderr)
+            run.errors
         ));
     }
-    if images.len() != args.count as usize {
+    if run.outcome != "finished" || images.len() != args.count as usize {
         eprintln!(
-            "Asked for {} image(s); Codex made {}.",
+            "Asked for {} image(s); Codex made {} ({}). {}",
             args.count,
-            images.len()
+            images.len(),
+            run.outcome,
+            run.errors
         );
     }
 
     let mut files = vec![];
     for (index, image) in images.iter().enumerate() {
-        let path = wa_tool::numbered_path(&args.output, index + 1, images.len());
+        let path = wa_tool::numbered_path(&args.output, index + 1, args.count as usize);
         let bytes = std::fs::read(image).unwrap_or_else(|error| {
             wa_tool::fail(format!("Cannot read {}: {error}", image.display()))
         });
@@ -143,9 +154,12 @@ fn prompt(args: &Args) -> String {
 }
 
 struct CodexRun {
-    thread_id: String,
+    thread_id: Option<String>,
+    /// "finished", "timed out", or the failed exit status.
+    outcome: String,
     last_message: String,
-    stderr: String,
+    /// Error events from the stream, then the end of stderr.
+    errors: String,
 }
 
 /// Run `codex exec --json` read-only in an empty folder and read its event stream.
@@ -159,6 +173,9 @@ fn run_codex(prompt: &str, references: &[PathBuf], workdir: &Path) -> CodexRun {
             "--sandbox",
             "read-only",
             "--skip-git-repo-check",
+            // A profile or config could route to an API key provider; pin the ChatGPT one.
+            "--config",
+            "model_provider=\"openai\"",
             "--cd",
         ])
         .arg(workdir);
@@ -179,16 +196,22 @@ fn run_codex(prompt: &str, references: &[PathBuf], workdir: &Path) -> CodexRun {
     let stdout_reader = read_in_background(child.stdout.take().expect("stdout is piped"));
     let stderr_reader = read_in_background(child.stderr.take().expect("stderr is piped"));
     let started = Instant::now();
-    let status = loop {
-        if let Some(status) = child
+    let outcome = loop {
+        let status = child
             .try_wait()
-            .unwrap_or_else(|error| wa_tool::fail(format!("codex: {error}")))
+            .unwrap_or_else(|error| wa_tool::fail(format!("codex: {error}")));
+        if let Some(status) = status
+            && status.success()
         {
-            break status;
+            break "finished".to_string();
+        }
+        if let Some(status) = status {
+            break format!("codex {status}");
         }
         if started.elapsed() > RUN_LIMIT {
             let _ = child.kill();
-            wa_tool::fail("Codex ran longer than 15 minutes; stopped it.");
+            let _ = child.wait();
+            break "timed out after 15 minutes".to_string();
         }
         std::thread::sleep(POLL_INTERVAL);
     };
@@ -211,13 +234,22 @@ fn run_codex(prompt: &str, references: &[PathBuf], workdir: &Path) -> CodexRun {
         .and_then(|event| event["item"]["text"].as_str())
         .unwrap_or("(none)")
         .to_string();
-    let Some(thread_id) = thread_id.filter(|_| status.success()) else {
-        wa_tool::fail(format!("codex exec failed ({status}).\n{}", tail(&stderr)));
-    };
+    // Turn errors (quota, auth, refusal) arrive on stdout; config warnings are items and are skipped.
+    let mut errors: Vec<String> = events
+        .iter()
+        .filter_map(|event| match event["type"].as_str() {
+            Some("error") => event["message"].as_str(),
+            Some("turn.failed") => event["error"]["message"].as_str(),
+            _ => None,
+        })
+        .map(String::from)
+        .collect();
+    errors.push(tail(&stderr));
     CodexRun {
         thread_id,
+        outcome,
         last_message,
-        stderr,
+        errors: errors.join("\n").trim().to_string(),
     }
 }
 

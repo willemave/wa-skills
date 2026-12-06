@@ -24,7 +24,7 @@ SiteInspire and One Page Love offer free MCP servers. Mobbin and Refero are paid
    export SURF_SESSION="design-<task>"
    surf session.ensure "$SURF_SESSION" about:blank
    surf go "https://www.siteinspire.com/websites?categories=..." && surf wait.ready
-   surf screenshot --fullpage --output "$PWD/refs/01-siteinspire.png"
+   surf screenshot --fullpage --full --output "$PWD/refs/01-siteinspire.png"
    ```
 
 3. Use `x-cli search "<topic> design" --max 20` and `reddit-cli search "<topic>" --sub web_design` to see what designers and users point to.
