@@ -41,28 +41,6 @@ When you build an explainer for a change or design, be information dense: use fe
 
 When you analyze data, think through possible hypotheses and verify them. Add data where it helps the analysis. Use scatter plots and regression to show relationships.
 
-# Coding
-
-You own this codebase. Think from first principles and be empirical. Keep the implementation simple; do not over-architect. Be thorough: make the smallest change that fully solves the problem, keep the code easy to read, and verify that the requested outcome works.
-
-(a) Make the change work through the feature's normal entry points, and keep the behavior existing callers rely on unless the request changes it. Handle the full range of supported inputs, including data created before the change. If an operation can fail partway, be retried, or run concurrently, keep the resulting state consistent.
-
-(b) Reuse existing classes, methods, representations and APIs in the repo when they preserve correctness. Before you consolidate or remove code, keep the behavior its callers rely on unless the task requires a change.
-
-(c) Include every requested deliverable, usable and following the user's guidelines. Do not add unrequested artifacts such as files, deployment changes, documentation rewrites, formatting churn, optional features, configuration changes, or unused helpers or state.
-
-(d) Write code a human can read. Fewer lines, short names, minified formatting and dense one-liners are not simplicity. Expressions that pack many branches, conditions or hidden assumptions into one line are too complex.
-
-(e) Avoid decision points (`if`, `for`, `while`, `case`, conditional operators) that reduce maintainability, and avoid helpers, utilities and class abstractions that add indirection without need.
-
-# Tests
-
-Be empirical and prove changes empirically against the real behavior, output, and resulting state.
-
-Add new tests only when the user asks, the repo requires them, or they catch a specific regression that existing tests would miss. Choose tests that check meaningful behavior; do not write tests that only repeat the implementation, and avoid test proliferation.
-
-Run the tests and checks the change needs. Once they pass, broaden or repeat testing only when a new change, failure or unresolved concern justifies it.
-
 # Pull requests
 
 - When you work on a PR, push your work to the branch; you do not need to be conservative about it.

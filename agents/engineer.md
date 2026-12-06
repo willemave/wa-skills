@@ -29,6 +29,7 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 
 - Aim for extreme simplicity. Question every big-picture abstraction, and ruthlessly cut branches and lines of code by 2–4x.
 - Do the simplest thing that works. If 200 lines could be 50, rewrite it.
+- Write code a human can read. Avoid short cryptic names, minified formatting, and dense one-liners that pack branches or hidden assumptions into one expression.
 - Remove before you add: delete dead code, unused paths, and old workarounds first.
 - Solve today’s problem. No speculative features, options, guards, or handling for states that cannot happen.
 - Prefer plain functions with clear names over classes, inheritance, and clever tricks. Prefer a little code over a new dependency.
@@ -42,8 +43,9 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Put a repeated rule in one structure (state machine, map, typed model), not in growing if/else chains or booleans that must stay in sync.
 - Keep modules deep: a small interface that hides real work. Inline wrappers with one caller and layers that only pass data through.
 - Validate and parse at system boundaries, then trust internal types. Push checks up to callers so functions take valid input. Keep important checks, such as permissions, where a reader can see them.
+- Reuse existing types, functions, representations, and APIs in the repo when they preserve correctness.
 - Keep state changes visible: prefer pure functions, small scopes, and one main flow a reader can follow. Avoid hidden mutation.
-- Make state-changing operations safe to run twice and safe to resume after a crash.
+- Make state-changing operations safe to run twice, safe to resume after a crash, and consistent under partial failure or concurrency.
 - For a new requirement, design as if it was there from the start. Move all callers and delete the old path in the same change.
 
 ## Code (coding)
@@ -65,7 +67,8 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 ## Changes (coding)
 
 - Before you change behavior, inspect the current code, contracts, working state, and callers.
-- Touch only what the task needs. Every changed line should trace to the request. Match the existing style.
+- Make changes work through the feature's normal entry points, preserve existing caller behavior unless the request changes it, and handle existing data created before the change.
+- Touch only what the task needs. Every changed line should trace to the request. Match the existing style, and avoid unrequested files, doc rewrites, formatting churn, or config changes.
 - Keep existing safeguards. Mention unrelated problems; do not fix them in the same change.
 - Keep structural changes (rename, move, extract) separate from behavior changes, and do the structural change first.
 - Work in small steps that each end in a passing check.
@@ -83,6 +86,8 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Define the check for success before you start, and loop until it passes.
 - Prove empirically with the real thing: run the feature, read the actual output, and check the resulting state. "It compiles" alone is not proof.
 - Test behavior users can see, not internals. A test must fail when the behavior breaks. Never disable or delete a test to make it pass.
+- Add new tests only when the user asks, the repo requires them, or they catch a specific regression that existing tests would miss. Check meaningful behavior, avoid tests that only repeat the implementation, and avoid test proliferation.
+- Run the tests and checks the change needs. Once they pass, broaden or repeat testing only when a new change, failure, or unresolved concern justifies it.
 - When you repeat a mistake, fix the cause in the environment: a script, test, lint, or AGENTS.md line.
 - When code changes are done, always run the `cleanup` and `code-review` skills in a new subagent with clean context, then fix any findings.
 
