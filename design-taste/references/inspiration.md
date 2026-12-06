@@ -1,0 +1,34 @@
+# Finding inspiration
+
+Collect references for the two or three strongest ideas from the subject's world, before you brief Juice. Look at the subject's own world first, then at the best work in the category.
+
+## Sources
+
+| Need | Where |
+|---|---|
+| Real app screens and flows | Mobbin (needs login; MCP `mobbin` in Claude Code), Refero |
+| Landing pages and sites | Recent (formerly Godly), Awwwards, One Page Love, SiteInspire, Land-book, Minimal Gallery, Lapa Ninja |
+| Moodboards, print, objects | Savee, Are.na, Cosmos |
+| Type in use | Typewolf, Fonts In Use |
+| Motion and interaction | Devouring Details, Rauno Freiberg and Emil Kowalski's sites |
+| The subject's own world | museum archives, packaging, signage, manuals, magazines and maps from the field |
+
+SiteInspire and One Page Love offer free MCP servers. Mobbin and Refero are paid.
+
+## Method
+
+1. Search with `exa-search` for the subject's world and the category, for example `exa-search "1970s Swiss railway timetable design"` or `exa-search "best developer tool landing page 2026" --max-results 10`.
+2. Open galleries and pages in the user's Chrome with `surf` and screenshot the parts that matter:
+
+   ```sh
+   export SURF_SESSION="design-<task>"
+   surf session.ensure "$SURF_SESSION" about:blank
+   surf go "https://www.siteinspire.com/websites?categories=..." && surf wait.ready
+   surf screenshot --fullpage --output "$PWD/refs/01-siteinspire.png"
+   ```
+
+3. Use `x-cli search "<topic> design" --max 20` and `reddit-cli search "<topic>" --sub web_design` to see what designers and users point to.
+4. Save each reference in the task folder as `refs/NN-<source>.png`. Write `refs/NOTES.md` with one line per reference: what it teaches (type pairing, grid, color roles, image treatment, motion, density).
+5. Pick 1 to 4 references that show the quality you want and pass them to Juice with `-i`.
+
+Take ideas and discipline from a reference: a palette's commitment, a grid's density, a type scale. Copy no layout whole, and no logo, copy, illustration or brand asset.

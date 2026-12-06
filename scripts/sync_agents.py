@@ -5,7 +5,8 @@
    markers in each harness's global instruction file. Text outside the
    markers, such as the block that `sq agents` manages, stays as it is.
 2. Build the Rust workspace and link each tools/<name> binary into ~/.local/bin.
-3. Link each tools/<name> that has a SKILL.md into ~/.agents/skills.
+3. Link each skill folder (<name>/SKILL.md or tools/<name>/SKILL.md) into
+   ~/.agents/skills.
 
 Usage: python3 scripts/sync_agents.py
 """
@@ -58,10 +59,11 @@ def guidance():
 
 
 def tool_links():
-    """(link path, target) for every tool command and tool skill."""
+    """(link path, target) for every tool command and every skill."""
     binaries = [manifest.parent.name for manifest in sorted(TOOLS.glob("*/Cargo.toml"))]
     links = [(BIN_DIR / name, REPO / "target/release" / name) for name in binaries]
-    links += [(SKILLS_DIR / skill.parent.name, skill.parent) for skill in sorted(TOOLS.glob("*/SKILL.md"))]
+    skills = sorted(REPO.glob("*/SKILL.md")) + sorted(TOOLS.glob("*/SKILL.md"))
+    links += [(SKILLS_DIR / skill.parent.name, skill.parent) for skill in skills]
     return links
 
 

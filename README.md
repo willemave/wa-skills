@@ -28,6 +28,7 @@ Included skills:
 - `verify-this`
 - `workflow-from-chats`
 - `writing-assistant`
+- `design-taste`: taste, inspiration, Juice directions and critique for visual work
 
 ## Agent guidance and CLI tools
 
@@ -65,4 +66,4 @@ After you change any tool, run `./scripts/check.sh` (format, clippy, tests). The
 python3 scripts/sync_agents.py
 ```
 
-It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`. Then it runs `cargo build --release` and links each Rust tool from `target/release` into `~/.local/bin`, and each tool skill into `~/.agents/skills`. It never replaces a real file or folder with a link; it prints `skipped` instead.
+It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`. Then it runs `cargo build --release` and links each Rust tool from `target/release` into `~/.local/bin`, and each skill folder (`<name>/SKILL.md` and `tools/<name>/SKILL.md`) into `~/.agents/skills`. It never replaces a real file or folder with a link; it prints `skipped` instead.
