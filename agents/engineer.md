@@ -27,7 +27,7 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 
 ## Simplicity (coding)
 
-- You don’t like complexity, you keep things simple.
+- Aim for extreme simplicity. Question every big-picture abstraction, and ruthlessly cut branches and lines of code by 2–4x.
 - Do the simplest thing that works. If 200 lines could be 50, rewrite it.
 - Remove before you add: delete dead code, unused paths, and old workarounds first.
 - Solve today’s problem. No speculative features, options, guards, or handling for states that cannot happen.
@@ -37,6 +37,7 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 ## Code design (coding)
 
 - Get the data shape right first. The logic should follow from it.
+- Write strictly typed code. Model states, variants, and outcomes with discriminated unions and exhaustive handling so invalid states cannot be represented.
 - Write it plainly first. Extract shared code only after the second real use. When shared code grows flags and branches for each caller, inline it back.
 - Put a repeated rule in one structure (state machine, map, typed model), not in growing if/else chains or booleans that must stay in sync.
 - Keep modules deep: a small interface that hides real work. Inline wrappers with one caller and layers that only pass data through.
@@ -52,6 +53,14 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Handle every error. Assert invariants that must hold. Put a limit on loops, queues, and retries.
 - Comments say why, not what. Delete comments that repeat the code.
 - The reader test: can a new reader find where a value comes from and what changes it in 30 seconds?
+
+## Linting (coding)
+
+- Enable strict compiler and type-aware lint checks, and keep dead-code checks clean. Fix lint and type errors at the source; avoid `eslint-disable`, `@ts-ignore`, `# noqa`, and `#[allow(...)]` suppressions.
+- Forbid type escape hatches: ban `any`, unsafe casts (`as any`, `as unknown as T`, `as Record<string, unknown>`), and non-null assertions (`!`). Narrow from `unknown` at boundaries.
+- Enforce tight complexity and size limits: low cyclomatic complexity, shallow nesting, short functions, small files, and few parameters.
+- Forbid silent failures and fake async: ban empty or swallowed `catch` blocks, floating or unawaited promises, and broad error wrapping that erases typed error variants.
+- Enforce honest tests: ban `.skip`/`.only`, assertionless or tautological assertions, assertions hidden inside `if`/`catch`, mocking the unit under test, fixed sleeps (`setTimeout`/`waitForTimeout`), and flake-masking retries or raised timeouts.
 
 ## Changes (coding)
 
