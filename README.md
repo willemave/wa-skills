@@ -40,6 +40,7 @@ Included skills:
 | `tools/x-cli` | Read X: search, posts, threads, users, timelines | Rust, this repo |
 | `tools/reddit-cli` | Search and read Reddit | Rust, this repo |
 | `tools/juice` | Designed HTML pages from a brief (Juice API) | Rust, this repo |
+| `tools/codex-image` | Raster images on the ChatGPT subscription (runs `codex exec`) | Rust, this repo; needs `codex login` with ChatGPT |
 | `tools/researchbuddy` | Long, source-backed research runs | `brew tap willemave/researchbuddy && brew install researchbuddy` |
 | `tools/surf` | The user's logged-in Chrome | `./tools/surf/install.sh`, then load the extension it prints |
 | `tools/cua-driver` | Native desktop apps | Cua Driver app |

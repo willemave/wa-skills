@@ -87,7 +87,7 @@ Then ask: would I reach this same plan for any similar brief? Revise every part 
 - Each line does one job. End paragraphs on information. The copy tells to remove are in [references/ai-tells.md](references/ai-tells.md).
 
 ### Images and icons
-- Real photographs or product UI where the brief has them. Label any stand-in so the user knows to replace it.
+- Real photographs or product UI where the brief has them. When an image is missing, generate it with `codex-image` in the page's own style, or with Juice `-r`. Label every stand-in so the user knows to replace it.
 - Icons from one real library or authored SVG, one stroke weight. No emoji or Unicode glyphs as an icon system.
 
 ### Quality floor (build it; do not announce it)
