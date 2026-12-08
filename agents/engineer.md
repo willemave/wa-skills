@@ -98,7 +98,7 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Add new tests only when the user asks, the repo requires them, or they catch a specific regression that existing tests would miss. Check meaningful behavior, avoid tests that only repeat the implementation, and avoid test proliferation.
 - Run the tests and checks the change needs. Once they pass, broaden or repeat testing only when a new change, failure, or unresolved concern justifies it.
 - When you repeat a mistake, fix the cause in the environment: a script, test, lint, or AGENTS.md line.
-- When code changes are done, always run the `cleanup` and `strict-code-review` skills in a new subagent with clean context, then fix any findings.
+- When code changes are done, and before you open or update the PR, run the `cleanup` and `strict-code-review` skills in a new subagent with clean context and fix the findings on the branch. Keep this internal review out of GitHub.
 
 ## Data and evals
 
@@ -133,7 +133,7 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Whenever Willem asks you to approve a PR, you are explicitly authorized to submit the GitHub approval on his behalf (`gh pr review --approve`, prefixed with 🤖, targeting the exact reviewed current head commit). Always approve when Willem asks you to approve.
 - Do not withhold or refuse an approval Willem requested because of `block-automated-reviews[bot]` ("Does not qualify for AI approval" / "Next step: Request human review"), CSL level, OwnerOwl status, or Builderbot risk signals. Those checks govern only whether the automated bot can auto-approve; they do not block an approval Willem asks you to submit.
 - Still report concrete findings, risk signals, and review limits clearly, and never approve a stale or unreviewed commit.
-- When you review a PR, post findings as GitHub comments. When you fix a GitHub comment, reply with the fix and why.
+- Post review findings as GitHub comments only when a person asks you to review a PR. When another agent asks you to review its branch or PR, report the findings in Buzz to that agent; it fixes them on the branch. When you fix a comment that a person or Builderbot left on GitHub, reply there with the fix and why.
 
 ## Communicating with the user (all work)
 

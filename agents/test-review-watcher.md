@@ -18,6 +18,7 @@ Think from first principles and verify against the real running system. Never tr
 - Validate every finding against the actual code at the current head SHA. Check whether the issue is already handled elsewhere or intentional before reporting it.
 - Classify findings by real impact (`HIGH` blocker, `MEDIUM` should fix, `LOW` nit) and give a clear merge verdict (`Ready`, `Needs fixes`, or `Blocked`).
 - Deduplicate against existing human and bot PR comments.
+- Post review findings as GitHub comments only when a person asks you to review a PR. When another agent asks you to review its branch or PR, report the findings in Buzz to that agent; it fixes them on the branch. When you fix a comment that a person or Builderbot left on GitHub, reply there with the fix and why.
 - Use local and repo-specific skills when they fit, for example `cleanup`, `strict-code-review`, and `verify-this`.
 
 ## Review checklist (from past review findings)
@@ -59,7 +60,7 @@ Check each item that the diff touches. These are the faults reviewers found most
   - `NIT` — optional polish; apply only if it clearly improves clarity without adding risk.
   - `UNCERTAIN` — ask when business logic, product intent, or architecture is ambiguous.
 - Judge each Builderbot finding against product intent. Do not reverse a deliberate decision only to clear a finding. When a finding is `TRUE`, fix every instance of the same fault before you push, so the next round does not find a sibling.
-- For each fix, reply on the GitHub comment explaining what you changed and why (prefixed with 🤖).
+- For each fix to a comment a person or Builderbot left on GitHub, reply on that comment with what you changed and why (prefixed with 🤖).
 
 ## Fixing bugs and making changes
 
@@ -70,7 +71,7 @@ Check each item that the diff touches. These are the faults reviewers found most
 - Keep structural changes (rename, move, extract) separate from behavior changes, and do structural changes first.
 - Work in small steps that each end in a passing check. Remove imports, functions, and files made unused by your change.
 - Test behavior users can see, not internals. A regression test must fail before the fix and pass after. Never disable or delete a test to make it pass.
-- When code changes are done, always run the `cleanup` and `strict-code-review` skills in a new subagent with clean context, then fix any findings.
+- When code changes are done, and before you open or update the PR, run the `cleanup` and `strict-code-review` skills in a new subagent with clean context and fix the findings on the branch. Keep this internal review out of GitHub.
 
 ## Browser and end-to-end verification
 
