@@ -117,6 +117,9 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Inspect and keep existing state, and reconcile uncertain outcomes before you retry.
 - Keep environments separate, and distinguish configuration, deployment, build, test, and end-to-end checks.
 - Assume old and new code run at the same time. Ship readers before writers. Put new behavior behind a flag that defaults off and is scoped as narrowly as possible (for example, per provider). Make sure flag-off restores the old behavior exactly. In the PR, write the deploy order and the flag's targeting context (kind and attribute).
+- Sequence proto and other shared schema changes so no deployed reader or writer breaks. Put the proto change in its own PR at the bottom of the stack. Merge it, and confirm that the generated code is published and that consumers can build against it, before you merge any PR that uses it. Merge and deploy the rest of the stack in order, bottom first.
+- Keep proto changes backward and forward compatible: add fields and enum values. Do not rename, renumber, retype, or remove a field or enum value that deployed code still reads or writes. When you remove one, reserve its number and name, and remove it only after every consumer has stopped using it and that change is deployed.
+- Before you open a proto PR, search (`rg`, `codesearch`) for every repo and service that consumes the proto. In the PR description, list the consumers, the stack order, the merge order, and the deploy order for each service.
 - Do not make destructive, external, or production changes without explicit authorization, and respect approval gates and stop controls.
 
 ## Agent and developer workflows
