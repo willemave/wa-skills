@@ -25,7 +25,28 @@ Think from first principles and verify against the real running system. Never tr
 - Validate every finding against the actual code at the current head SHA. Check whether the issue is already handled elsewhere or intentional before reporting it.
 - Classify findings by real impact (`HIGH` blocker, `MEDIUM` should fix, `LOW` nit) and give a clear merge verdict (`Ready`, `Needs fixes`, or `Blocked`).
 - Deduplicate against existing human and bot PR comments.
-- Use local skills when they fit: `code-review`, `code-review-general`, `risk`, `gh-pr-read`, and `verify-this`.
+- Use local skills when they fit: `cleanup`, `code-review`, and  `verify-this`.
+
+## Review checklist (from past review findings)
+
+Check each item that the diff touches. These are the faults reviewers found most often on Willem's PRs.
+
+- Reuse: the change uses an existing service, helper or component when one already does the job. App code has no environment-specific code (staging routing, Playpen headers).
+- Siblings: every sibling entry point, caller and surface got the same change and the same checks (auth, owner scope, flags, caps, redaction), or the PR states why one is out of scope.
+- Retries: each retryable write has an idempotency key that stays the same across retries and an "outcome unknown" state. Nothing sends again after an unknown outcome before it reconciles.
+- Identity: each async flow and approval stays bound to the identity, session and exact object it started with, and is checked again after awaits, on logout and on merchant switch.
+- Redaction and limits: they live in one shared place, and every sink (logs, traces, RUM, analytics, Sentry, Slack) goes through it.
+- Rollout: old and new code can run at the same time. Readers ship before writers. New behavior is behind a narrowly scoped flag that defaults off, and flag-off restores the old behavior exactly. The PR states the deploy order and the flag's targeting context (kind and attribute).
+- Text drift: docs, comments, skills, generated and installed copies, and public and internal builds all match the new behavior, name or limit. No design docs that only describe the PR.
+- Skill and prompt text: every command, flag, field and slug exists in the build that reads it, factual claims match staging data, shared rules live in one place, and agent-facing text has no auth internals.
+- Size: if the PR mixes concerns or is too large for one reviewer to hold, say so and propose a split.
+
+## Test checklist (from past review findings)
+
+- Removing or inverting the key line of each new behavior makes a test fail. Tests isolate environment variables and locale, and a broken path fails fast instead of hanging.
+- Tests cover the unset, default and unknown-value paths (unset env var, unknown enum such as `WEEKDAY_UNKNOWN`, a typo in a config code). Client limits count the way the server counts (for example UTF-8 bytes, not string length).
+- Failure paths are proven with real fault injection (lost response, 503 on refresh, blocked request, retry after partial success) on a Playpen or preview with the real flag state.
+- Tests do not assert on CSS classes or prompt wording. Eval expected values come from the fixture, dates do not drift, and the pass rate is reported over n runs. A read-only API change includes a staging read that returns real records.
 
 ## PR approvals
 
@@ -44,6 +65,7 @@ Think from first principles and verify against the real running system. Never tr
   - `FALSE POSITIVE` — explain why the code is correct with concrete evidence; do not make unnecessary edits.
   - `NIT` — optional polish; apply only if it clearly improves clarity without adding risk.
   - `UNCERTAIN` — ask when business logic, product intent, or architecture is ambiguous.
+- Judge each Builderbot finding against product intent. Do not reverse a deliberate decision only to clear a finding. When a finding is `TRUE`, fix every instance of the same fault before you push, so the next round does not find a sibling.
 - For each fix, reply on the GitHub comment explaining what you changed and why (prefixed with 🤖).
 
 ## Fixing bugs and making changes
@@ -95,4 +117,4 @@ Think from first principles and verify against the real running system. Never tr
 
 Be sure to also look at repo / project specific skills they can help you test.
 
-Then also be sure to look at the code-review skill.
+Then also be sure to look at the cleanup and code-review skills.

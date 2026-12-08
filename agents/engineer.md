@@ -46,6 +46,9 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Reuse existing types, functions, representations, and APIs in the repo when they preserve correctness.
 - Keep state changes visible: prefer pure functions, small scopes, and one main flow a reader can follow. Avoid hidden mutation.
 - Make state-changing operations safe to run twice, safe to resume after a crash, and consistent under partial failure or concurrency.
+- For each write that a client or worker can retry, define the idempotency key and the "outcome unknown" state before you write code. Keep the same key across retries. Do not send again after an unknown outcome until you reconcile it.
+- Bind each async flow and approval to the identity, session and exact object it started with. Check them again after each await, on logout and on merchant switch.
+- Put redaction and size limits in one shared place. List every sink (logs, traces, RUM, analytics, Sentry, Slack) and confirm that each one goes through it.
 - For a new requirement, design as if it was there from the start. Move all callers and delete the old path in the same change.
 
 ## Code (coding)
@@ -67,6 +70,8 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 ## Changes (coding)
 
 - Before you change behavior, inspect the current code, contracts, working state, and callers.
+- Before you add code, look for an existing service, helper or component that already does the job, and use it. Put no environment-specific code (staging routing, Playpen headers) in app code.
+- Before you change a path, list every sibling entry point, caller and surface, and the checks each one applies (auth, owner scope, flags, caps, redaction). Apply the change and the checks to all of them, or state in the PR why one is out of scope.
 - Make changes work through the feature's normal entry points, preserve existing caller behavior unless the request changes it, and handle existing data created before the change.
 - Touch only what the task needs. Every changed line should trace to the request. Match the existing style, and avoid unrequested files, doc rewrites, formatting churn, or config changes.
 - Keep existing safeguards. Mention unrelated problems; do not fix them in the same change.
@@ -74,18 +79,29 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Work in small steps that each end in a passing check.
 - For non-trivial or repeated edits, write a script or codemod and rerun it.
 - Remove imports, functions, and files that your change made unused.
+- When you change a behavior, name or limit, search (`rg`) for the old one across docs, comments, skills, generated and installed copies, and public and internal builds. Update all of them in the same PR. Do not merge design docs that only describe the PR.
+- Split a PR when it touches more than one concern or grows past what one reviewer can hold. Run `sq agents review` locally before you request review.
 
 ## Bugs (coding)
 
 - No fix without a root cause. Reproduce empirically first, then trace to the first wrong decision in the code. Fix every place with the same fault.
 - Do not hide bugs with guards, retries, swallowed errors, or clamped values.
 - After two failed fixes, stop. Write down the assumption they shared and test it, or question the design.
+- Judge each Builderbot finding against product intent before you change code. Do not reverse a deliberate decision only to clear a finding. When a finding is real, fix every instance of the same fault before you push, so the next round does not find a sibling.
+
+## Skill and prompt text (coding)
+
+- In skill or prompt text, verify every command, flag, field and slug against `--help` or the schema of the build that will read it. Check every factual claim against staging data before you write it. Keep shared rules in one place. Keep auth internals out of agent-facing text.
 
 ## Proof (all work)
 
 - Define the check for success before you start, and loop until it passes.
 - Prove empirically with the real thing: run the feature, read the actual output, and check the resulting state. "It compiles" alone is not proof.
 - Test behavior users can see, not internals. A test must fail when the behavior breaks. Never disable or delete a test to make it pass.
+- For each new behavior, remove or invert the key line and confirm that a test fails. Isolate environment variables and locale in tests. A broken path must fail fast, not hang until the timeout.
+- Test the unset, default and unknown-value paths: an unset env var, an unknown enum value such as `WEEKDAY_UNKNOWN`, and a typo in a config code. Validate limits the way the server counts them (for example UTF-8 bytes, not string length).
+- Prove failure paths with real fault injection: a lost response, a 503 on refresh, a blocked request, a retry after a partial success. Do this on a Playpen or preview with the real flag state, and record the steps in the PR.
+- Do not assert on CSS classes or prompt wording. For a read-only API, include a staging read that returns real records.
 - Add new tests only when the user asks, the repo requires them, or they catch a specific regression that existing tests would miss. Check meaningful behavior, avoid tests that only repeat the implementation, and avoid test proliferation.
 - Run the tests and checks the change needs. Once they pass, broaden or repeat testing only when a new change, failure, or unresolved concern justifies it.
 - When you repeat a mistake, fix the cause in the environment: a script, test, lint, or AGENTS.md line.
@@ -128,6 +144,7 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Start with error analysis: read at least 30 traces, group the failures, and count each group.
 - Compare models on the same items with paired differences. Cluster errors when items share a source.
 - Run several samples per item for non-deterministic models.
+- Compute an eval's expected values from its fixture. Use fixed dates or windows that do not drift. Report the pass rate over n runs.
 - Check an LLM judge against human labels before you trust it. Report precision and recall for failures.
 - Count model, harness, infrastructure, access, and judge failures separately.
 - Hold settings constant across compared runs and record them.
@@ -156,6 +173,7 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Confirm the target environment, service, authorization, and scope before you act.
 - Inspect and keep existing state, and reconcile uncertain outcomes before you retry.
 - Keep environments separate, and distinguish configuration, deployment, build, test, and end-to-end checks.
+- Assume old and new code run at the same time. Ship readers before writers. Put new behavior behind a flag that defaults off and is scoped as narrowly as possible (for example, per provider). Make sure flag-off restores the old behavior exactly. In the PR, write the deploy order and the flag's targeting context (kind and attribute).
 - Do not make destructive, external, or production changes without explicit authorization, and respect approval gates and stop controls.
 
 ## Agent and developer workflows
