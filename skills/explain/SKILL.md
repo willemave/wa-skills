@@ -9,7 +9,7 @@ Goal is to explain this repo or problem simply, visually and without a lot of te
 
 - Use the smallest format that explains the question clearly: concise prose, a diagram, or an interactive artifact when interaction adds value. Do not build a site for a question a short answer can resolve.
 - Use diagrams and examples to make local concepts navigable.
-- Bias toward visual explanation, for example: sequence diagrams, side-by-side comparison cards, matrices, color-coded legends, and other information visualization technicals. Be creative and visual.
+- Bias toward visual explanation, for example: sequence diagrams, 4-box grids, class diagrams, phase diagrams, side-by-side comparison cards, matrices, color-coded legends, and other information visualization technicals. Be creative and visual.
 - Please always try to explain:
   - A call stack and sequence diagram.
   - High level service architecture (jobs, queues, rpcs, etc)

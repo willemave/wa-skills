@@ -1,9 +1,9 @@
 ---
-name: code-review
+name: strict-code-review
 description: Run an extremely strict maintainability review for abstraction quality, giant files, and spaghetti-condition growth. Use for a deep code quality audit, strict maintainability review, or especially harsh implementation review.
 ---
 
-# Code Review
+# Strict Code Review
 
 Use this skill for an unusually strict review focused on implementation quality, maintainability, abstraction quality, and codebase health.
 

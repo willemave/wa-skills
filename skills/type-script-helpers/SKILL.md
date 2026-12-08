@@ -12,7 +12,7 @@ Inspect compiler settings, package metadata, generated types, and nearby code wh
 - Model mutually exclusive states with discriminated unions when invalid combinations would be a real bug. Check exhaustiveness where every variant needs handling.
 - Validate untrusted data at its entry boundary, then pass typed values inward. Reuse existing generated parsers and schemas; do not add duplicate validation without a missing guarantee.
 - Prefer inference locally and precise exported contracts. Derive types from authoritative schemas or values when they represent the same concept.
-- Use narrowing before assertions. If a cast is needed, keep it local and identify the invariant that supports it. A type guard must establish every fact it claims.
+- Use narrowing instead of assertions. Do not use `any`, `as any`, `as unknown as T`, or non-null assertions (`!`); narrow from `unknown` at boundaries. A type guard must establish every fact it claims.
 - Brand distinct primitives when confusion would cause a concrete bug, using the existing convention. Use object arguments when they make a call safer or clearer.
 - Preserve protocol distinctions among absent, `undefined`, and `null`. Match import and module settings to the actual runtime.
 - Prefer ordinary functions and small types. Add advanced generics or overloads only when they encode a useful contract or simplify callers.

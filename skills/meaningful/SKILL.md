@@ -1,6 +1,7 @@
 ---
 name: meaningful
-description: Use this when you want to push yourself to be really correct in making a code change. Do not auto enable. 
+description: Use this when you want to push yourself to be really correct in making a code change. Invoke by hand only.
+disable-model-invocation: true
 ---
 
 # meaningful contribution

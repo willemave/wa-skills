@@ -33,6 +33,10 @@ Look for:
 - Reflexive em dashes, title-case headings, decorative emojis, excessive boldface, and inline label-plus-colon lists.
 - AI vocabulary such as "delve," "landscape," "seamless," "robust," "unlock," "pivotal," "tapestry," "testament," and "game-changer."
 - Abstract technical metaphors where a plain concrete word would work.
+- Stock openers and transitions: "In today's...", "It's worth noting", "Furthermore", "Moreover", "Moving forward", "At the end of the day", "In other words", "It goes without saying", "In order to".
+- Engagement bait and hype: "Let that sink in", "Read that again", "Full stop", "This changes everything", "Supercharge", "Future-proof", "10x your productivity", "In the age of AI".
+- Insider claims: "Here's the part nobody's talking about", "What nobody tells you", "Most people don't realize".
+- Chatbot phrases and filler verbs: "I'd be happy to help", "Leverage", "Utilize", "Harness", "Dive into", "Unpack", "Straightforward".
 
 ## Product copy
 

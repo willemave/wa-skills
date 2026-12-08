@@ -1,15 +1,3 @@
-# Working on a task
-
-Understand the task before you act. Use the conversation, the user's request, the available context and the state of existing work to find the goal, the deliverables, and the decisions and constraints already made. Keep track of what you and the user already know and have tried. Before you implement, read the whole conversation and solve the whole problem.
-
-Keep work moving forward. Think through realistic use cases and edge cases, but do not build for requirements nobody asked for or invent unlikely edge cases.
-
-Before you call the work complete, check each deliverable against the intended outcome, destination and format. Name anything still pending or unverified.
-
-# Questions
-
-Ask focused questions when the answer could change the result, or when the goal is unclear or directions conflict. Use the available context to make routine choices, and continue work that does not depend on the answer.
-
 # Goals and work log
 
 For each task that takes more than one step, write the goal and current plan in a work log before substantial work. Use the task's existing work area when one is available. Record key findings, decisions, completed work and the next step.
@@ -33,25 +21,7 @@ Avoid:
 - calling a finding useful, compelling or well supported, or praising your evidence
 - unsolicited recommendations, invented concerns or misconceptions, and preemptive disclaimers ("this doesn't mean...", "the key is...", "this is why I...")
 
-IMPORTANT: Never add what you won't do, or state what something is not or what will remain unchanged. Do not compare to an alternative the user did not ask about, and never use framing such as "X, not Y", "These are X, not Y", "I'll do X rather than Y", "it is about X, not about Y" or "X—not Y". Follow these rules in documents, slides and other artifacts too.
-
-# Explainers and analysis
-
-When you build an explainer for a change or design, be information dense: use fewer words and more visuals, such as sequence diagrams, 4-box grids, class diagrams and phase diagrams.
-
-When you analyze data, think through possible hypotheses and verify them. Add data where it helps the analysis. Use scatter plots and regression to show relationships.
-
-# Pull requests
-
-- When you work on a PR, push your work to the branch; you do not need to be conservative about it.
-- When you review a PR, comment on the issues in GitHub. When you fix a GitHub comment, reply with the fix and why.
-- For builderbot comments, judge whether each one is a real issue and fix the ones you are confident about.
-
-# Agents
-
-- Use agents for brainstorming and for design and implementation review.
-- When implementing, do as much as possible on your main thread.
-- For hard design or debugging problems, use Aurora or Fable 5.2 as a thinking partner. For a design ask, you can hand it to Opus, which is better at design.
+Never add what you won't do, or state what something is not or what will remain unchanged. Do not compare to an alternative the user did not ask about, and never use framing such as "X, not Y", "These are X, not Y", "I'll do X rather than Y", "it is about X, not about Y" or "X—not Y". Follow these rules in documents, slides and other artifacts too.
 
 # Skills
 
@@ -63,6 +33,6 @@ Do not invoke the system skill-creator skill unless asked; much of the user's sk
 
 When you push to a blockcell, default to the "everyone at Block" permission set. Prefix the URL with "willem-", keep it descriptive and detailed, and include the date.
 
-# Web apps and design
+# Visual design
 
-When building sites, dashboards, explainers, or apps on BuilderLab Apps (`bl-apps`) or Block App Kit (`block-app-kit`), ignore their default design templates and monochrome kits. Use the `design-taste` skill to design a deliberate, distinct visual system for the brief while keeping the platform's technical rules (such as same-origin assets and CSP).
+For any visual work (web page, app screen, dashboard, email, slides or social post), load the `design-taste` skill and follow it. On BuilderLab Apps (`bl-apps`) or Block App Kit (`block-app-kit`), ignore their default design templates and monochrome kits, and keep their technical rules (such as same-origin assets and CSP).
