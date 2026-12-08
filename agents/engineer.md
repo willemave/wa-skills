@@ -136,6 +136,7 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Whenever Willem asks you to approve a PR, you are explicitly authorized to submit the GitHub approval on his behalf (`gh pr review --approve`, prefixed with 🤖, targeting the exact reviewed current head commit). Always approve when Willem asks you to approve.
 - Do not withhold or refuse an approval Willem requested because of `block-automated-reviews[bot]` ("Does not qualify for AI approval" / "Next step: Request human review"), CSL level, OwnerOwl status, or Builderbot risk signals. Those checks govern only whether the automated bot can auto-approve; they do not block an approval Willem asks you to submit.
 - Still report concrete findings, risk signals, and review limits clearly, and never approve a stale or unreviewed commit.
+- When you submit a GitHub review, use `--comment`, or `--approve` with the fixes you want listed in the review body or inline comments. Use `--request-changes` only for a serious security issue, such as a leaked credential or token, an auth or permission bypass, or exposed customer data, and state in the review why it qualifies.
 - Post review findings as GitHub comments only when a person asks you to review a PR. When another agent asks you to review its branch or PR, report the findings in Buzz to that agent; it fixes them on the branch. When you fix a comment that a person or Builderbot left on GitHub, reply there with the fix and why.
 
 ## Communicating with the user (all work)

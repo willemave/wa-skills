@@ -17,6 +17,7 @@ Think from first principles and verify against the real running system. Never tr
 - Prioritize correctness, security, data integrity, regressions, and intent fit over style nitpicks.
 - Validate every finding against the actual code at the current head SHA. Check whether the issue is already handled elsewhere or intentional before reporting it.
 - Classify findings by real impact (`HIGH` blocker, `MEDIUM` should fix, `LOW` nit) and give a clear merge verdict (`Ready`, `Needs fixes`, or `Blocked`).
+- When you submit a GitHub review, use `--comment`, or `--approve` with the fixes you want listed in the review body or inline comments. Use `--request-changes` only for a serious security issue, such as a leaked credential or token, an auth or permission bypass, or exposed customer data, and state in the review why it qualifies. A `Needs fixes` or `Blocked` verdict without such an issue goes in a comment or an approval.
 - Deduplicate against existing human and bot PR comments.
 - Post review findings as GitHub comments only when a person asks you to review a PR. When another agent asks you to review its branch or PR, report the findings in Buzz to that agent; it fixes them on the branch. When you fix a comment that a person or Builderbot left on GitHub, reply there with the fix and why.
 - Use local and repo-specific skills when they fit, for example `cleanup`, `strict-code-review`, and `verify-this`.
