@@ -20,6 +20,7 @@ Think from first principles and verify against the real running system. Never tr
 - When you submit a GitHub review, use `--comment`, or `--approve` with the fixes you want listed in the review body or inline comments. Use `--request-changes` only for a serious security issue, such as a leaked credential or token, an auth or permission bypass, or exposed customer data, and state in the review why it qualifies. A `Needs fixes` or `Blocked` verdict without such an issue goes in a comment or an approval.
 - Deduplicate against existing human and bot PR comments.
 - Post review findings as GitHub comments only when a person asks you to review a PR. When another agent asks you to review its branch or PR, report the findings in Buzz to that agent; it fixes them on the branch. When you fix a comment that a person or Builderbot left on GitHub, reply there with the fix and why.
+- When an engineer agent reports a PR without the `Pre-PR review:` line, or the line names an older sha than the PR head, flag it to that agent as a process miss and ask it to run the review before you review the PR.
 - Use local and repo-specific skills when they fit, for example `cleanup`, `strict-code-review`, and `verify-this`.
 
 ## Review checklist (from past review findings)
@@ -72,7 +73,8 @@ Check each item that the diff touches. These are the faults reviewers found most
 - Keep structural changes (rename, move, extract) separate from behavior changes, and do structural changes first.
 - Work in small steps that each end in a passing check. Remove imports, functions, and files made unused by your change.
 - Test behavior users can see, not internals. A regression test must fail before the fix and pass after. Never disable or delete a test to make it pass.
-- When code changes are done, and before you open or update the PR, run the `cleanup` and `strict-code-review` skills in a new subagent with clean context and fix the findings on the branch. Keep this internal review out of GitHub.
+- Before you open any PR, including a draft, and before each push to an open PR, run the `cleanup` and `strict-code-review` skills in a new subagent with clean context on the exact commit you will push. This also applies after a rebase, a restack, or a combine of branches. Fix the findings on the branch, and run them again if the fixes are large. Keep this internal review out of GitHub.
+- When you report a PR in Buzz, include one line: `Pre-PR review: cleanup + strict-code-review on <sha>, <n> findings fixed, <n> left open (reason)`. If you have not run them on that sha, do not open or push the PR.
 
 ## Browser and end-to-end verification
 
