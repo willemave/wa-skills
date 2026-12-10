@@ -52,7 +52,7 @@ Use solid/light block characters (U+2588 / U+2591) for the bars when rendering.
 
 ## Teaching loop (repeat per subskill)
 
-- Ask ONE question at a time. End the message immediately after the question and wait
+- Ask one question at a time. End the message immediately after the question and wait
   for the answer; do not add hints, example answers, or teaching content after it.
 - Prefer questions that make the user: predict an outcome, explain why, find the flaw
   in a plausible-but-wrong claim, apply an idea to a new case, or connect two ideas.
@@ -67,7 +67,7 @@ Use solid/light block characters (U+2588 / U+2591) for the bars when rendering.
   query that...", "predict what this code prints") and check the user's actual
   output rather than their description of it.
 
-## Evaluation rules — be strict
+## Evaluation rules
 
 - Levels are earned, not given. Raise a level only on demonstrated performance across
   2+ independent checks, at least one of them unprompted recall (not immediately

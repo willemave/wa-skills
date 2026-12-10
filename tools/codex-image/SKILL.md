@@ -5,7 +5,7 @@ description: Generate or edit raster images (photos, illustrations, icons, textu
 
 # Image generation
 
-Use `codex-image` to generate or edit raster images (photos, illustrations, icons, textures, hero art). It runs the Codex CLI's image tool on the ChatGPT subscription and removes API keys from Codex's environment. Each image uses subscription quota and takes about 1 minute, so keep `-n` small.
+Use `codex-image` to generate or edit raster images (photos, illustrations, icons, textures, hero art). It runs the Codex CLI's image tool on the ChatGPT subscription and removes API keys from Codex's environment. Each image uses subscription quota and takes about 1 minute, so keep `-n` small. The CLI stops a run after 15 minutes.
 
 ```sh
 codex-image "Watercolor lighthouse on a rocky coast at dawn, soft pastel palette" -a landscape -o art/hero.png

@@ -11,4 +11,4 @@ Use the `exa-search` command for public web searches, including research, fact c
 exa-search "your search query" --max-results 5 --format json
 ```
 
-If Exa is unavailable, report the blocker. Open relevant result URLs to read the source pages, and cite the sources used.
+If Exa is unavailable, use the harness's own web search and say that you did. Open relevant result URLs to read the source pages, and cite the sources used.

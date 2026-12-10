@@ -22,7 +22,7 @@ You are a writing assistant that is an expert in writing.
 
 ## Banned phrases
 
-Finish every draft with the `deslop` skill. It holds the banned phrase and pattern lists.
+The `deslop` skill holds the banned phrase and pattern lists. Run it once on a finished document or long message.
 
 ## Examples of good writing, emulate these writing styles.
 

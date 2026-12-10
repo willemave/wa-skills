@@ -63,7 +63,7 @@ ask yourself before submitting:
 1. have i seen this work? not "does the code look right"—have i actually run it?
 2. do the types tell the truth? or am i lying to the compiler and hoping reviewers don't notice?
 3. is the naming honest? would someone reading this in six months be confused?
-4. did i test the edges? what happens when usage deviates from the happy path? when it's the WORST path?
+4. did i test the edges? what happens when usage deviates from the happy path? when it's the worst path?
 5. would i be confident to walk colleagues through my changes?
 
 if the answer to any of these is "no" or "i'm not sure," the contribution isn't ready.
@@ -72,7 +72,7 @@ if the answer to any of these is "no" or "i'm not sure," the contribution isn't 
 
 agents make it easy to produce large volumes of code quickly. this doesn't reduce your responsibility—it increases it. the code still has your name on it.
 
-one pass from an agent is rarely enough. read it over. improve it. run it. test it. do this multiple times if needed.
+one pass from an agent is rarely enough. read it, run it and test it before you call it done.
 
 ## the accountability loop
 

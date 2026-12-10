@@ -13,4 +13,6 @@ researchbuddy watch --timeout 900                   # or: researchbuddy status -
 researchbuddy followup "<question about the finished run>"
 ```
 
+`start` returns at once and the run continues in the background. `watch --timeout 900` blocks for up to 15 minutes, which is longer than Claude Code's 10 minute limit for a foreground command, so run it in the background or poll `researchbuddy status --json`.
+
 Run `researchbuddy doctor` first when a run fails.

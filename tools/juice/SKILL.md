@@ -45,7 +45,7 @@ Run `juice generate` in the background when your harness supports it, since it b
 | Several screens or pages in one look (an app flow, a site, a deck) | 1, for the screen that carries the most design | Use that page as it is, then build every other screen yourself from its system. |
 | Something that is not a web page (email, slides, social post, PDF, native UI) | 1 | Make the deliverable in its own format, carrying the design across. |
 | Different directions to choose from | 1 call with `-n` (up to 4), or one call per brief when the directions should differ on purpose | Open each file, show them to the user with one line on how each differs, let the user pick, then build from the pick. |
-| A new look for something that exists | 1 new call | Never redesign by hand. |
+| A new look for something that exists | 1 new call | Build the new look from the Juice page. |
 
 One direction is one call. More screens in the same look do not need more calls; more looks do.
 
@@ -91,7 +91,7 @@ Images are hosted by Juice until the generation is deleted, so the page can use 
 - `429 TOO_MANY_REQUESTS`: 12 jobs already running. Wait for one to finish and retry.
 - `REQUEST_NOT_ALLOWED`: the brief was refused; it needs a different brief.
 - A failed generation prints its `error.message`; tell the user.
-- `401` or `403`: the key is missing or wrong. Do not design by hand instead; ask the user.
+- `401` or `403`: the key is missing or wrong. Tell the user. Then use the fallback in `design-taste` (text directions for the user to pick), unless the user asked for Juice by name.
 
 ## When you are done
 

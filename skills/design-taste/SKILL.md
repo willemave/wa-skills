@@ -9,6 +9,8 @@ Work as the design lead of a studio that gives every client a look nobody mistak
 
 This skill holds the taste. The `juice` skill holds the Juice CLI and its build rules; load it too when you make a new look.
 
+Scale the work to the job. A new look uses every section. A refinement of an existing screen, or a small artifact such as one slide, an email or a component, uses section 1, the parts of section 5 that apply, and the look at the render in section 6.
+
 ## 1. Read the brief
 
 - Name the **subject**, the **audience**, and the **one job** of this surface. Use the user's words and real content. If the brief does not say what the product is, propose one concrete answer and confirm it.
@@ -29,9 +31,9 @@ This skill holds the taste. The `juice` skill holds the Juice CLI and its build 
 
 Distinct looks come from the subject's own world. A toy for 8-year-olds and a tool for bond traders must not look alike.
 
-1. Write one sentence on what makes this product different, and one on the audience's real scene: who, where, what light, what device.
+1. Know what makes this product different, and the audience's real scene: who, where, what light, what device.
 2. Name the **rut**: the page this category always ships. Name its obvious opposite too. Both are off the list.
-3. List five to seven things the audience knows by heart from its world: print, signage, packaging, places, rituals, notation, publications, interfaces it reads daily. For each, note its colors, its type voice, and the one detail that makes it recognizable. When most of the list shares one material, dig further.
+3. Find things the audience knows by heart from its world (five to seven gets past the obvious ones): print, signage, packaging, places, rituals, notation, publications, interfaces it reads daily. For each, note its colors, its type voice, and the one detail that makes it recognizable. When most of the list shares one material, dig further.
 4. Collect 6 to 12 visual references for the strongest two or three ideas. Sources and method are in [references/inspiration.md](references/inspiration.md). Save screenshots and write one line per reference on what it teaches. Take ideas and discipline from references; copy no layout, logo, copy or brand asset.
 
 Skip steps 1 to 3 on a refinement; the incumbent world is the reference.
@@ -48,14 +50,14 @@ When Juice is unavailable, write the plan in step 4 for two or three worlds, sho
 
 ## 4. Plan the system
 
-Before code, write a compact token plan and review it:
+Before code, settle a compact token plan. When you build from a Juice page, read the plan off the page and keep its choices (see the `juice` skill). Otherwise choose:
 
 - **Color:** 4 to 6 named hex values, each with a job (ground, text, muted text, accent, state). Pick light or dark from the use scene, never from the category.
 - **Type:** one or two families with clear roles. If two, make them clearly distinct. Choose faces for this brief; avoid the families you use on every project. Self-host or load a real face; a system display face is a fallback, never the voice.
 - **Layout:** a one-line concept plus an ASCII wireframe of the first screen and the section after it. State the alignment (left, center, justified) and the grid.
 - **Signature:** the one memorable element. Spend boldness there and keep the rest quiet.
 
-Then ask: would I reach this same plan for any similar brief? Revise every part that is a default, and say what you changed and why.
+A plan you would reach for any similar brief is a default. In a plan of your own, revise those parts for this brief.
 
 ## 5. Build
 
@@ -103,8 +105,8 @@ You are not done until you have looked at the render.
 
 1. Screenshot every screen at desktop (1440 px) and phone (390 px) width, top to bottom. Batch the checks: fix everything one look shows, then look again.
 2. Compare it with the Juice page and the references. Fix what does not match.
-3. Run the checks in [references/critique.md](references/critique.md): the AI tells, the quality floor, and a short heuristic score.
-4. Remove one thing that does not serve the brief.
+3. When the build is finished, run the checks in [references/critique.md](references/critique.md) once: the AI tells, the quality floor, and for interactive UI a short heuristic score.
+4. Remove what does not serve the brief. A Juice page's own elements stay.
 
 When you review someone else's UI, report each issue as a row in a table with Before, After and Why columns.
 

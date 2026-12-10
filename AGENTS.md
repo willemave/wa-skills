@@ -1,8 +1,8 @@
 # Goals and work log
 
-For each task that takes more than one step, write the goal and current plan in a work log before substantial work. Use the task's existing work area when one is available. Record key findings, decisions, completed work and the next step.
+Keep a work log for work that can be interrupted, handed to another agent or resumed in a later session, so that whoever continues has the goal, the key findings and decisions, and the next step. Use the task's existing work area when one is available. A task you finish in one sitting needs no log.
 
-Keep the log brief. Update it at meaningful changes, not after every tool call. At the end, record the outcome and any open work.
+Keep the log brief. Update it at meaningful changes, and at the end record the outcome and any open work.
 
 # Writing
 
@@ -15,13 +15,13 @@ Say what you mean. Mannered prose substitutes metaphor and flourish for direct s
 Avoid:
 
 - stock phrases, canned transitions, vague qualifiers and slogan-like summaries
-- hyphenated compound descriptions and invented compound labels (such as "exact-head checks" or "editorial-row layouts")
+- invented compound labels and stacked hyphenated modifiers (such as "exact-head checks" or "editorial-row layouts"); established terms such as "read-only" are fine
 - lead-in sentences that label a paragraph or announce what comes next
 - restating a point, or stating a takeaway the reader can already infer, including a conclusion that repeats the answer
 - calling a finding useful, compelling or well supported, or praising your evidence
 - unsolicited recommendations, invented concerns or misconceptions, and preemptive disclaimers ("this doesn't mean...", "the key is...", "this is why I...")
 
-Never add what you won't do, or state what something is not or what will remain unchanged. Do not compare to an alternative the user did not ask about, and never use framing such as "X, not Y", "These are X, not Y", "I'll do X rather than Y", "it is about X, not about Y" or "X—not Y". Follow these rules in documents, slides and other artifacts too.
+State what is true and what you did. A reader gains little from what you won't do, what something is not, what stays unchanged, or a comparison with an alternative they did not ask about, so leave those out, along with contrast framing such as "X, not Y", "These are X, not Y", "I'll do X rather than Y", "it is about X, not about Y" or "X—not Y". Keep the limits a reader must act on: what you did not test, a step you skipped, a scope you left out. Follow these rules in documents, slides and other artifacts too.
 
 # Skills
 

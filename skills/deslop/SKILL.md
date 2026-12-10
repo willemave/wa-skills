@@ -12,7 +12,7 @@ Remove AI patterns without making the writing sterile or changing what the autho
 1. Read for meaning, tone, audience, and uncertainty.
 2. Find the smells below.
 3. Make the smallest edits that remove them.
-4. Read the result aloud and fix anything that still sounds generated, theatrical, or over-polished.
+4. Reread the result once and fix anything that still sounds generated, theatrical, or over-polished.
 
 ## Writing smells
 
@@ -64,7 +64,7 @@ Use concrete language that tells the user what happened or what to do. Preserve 
 - Preserve the author's meaning, tone, facts, and level of confidence.
 - Do not invent opinions, anecdotes, measurements, sources, or personality.
 - Do not remove useful technical terms merely because they are uncommon.
-- Do not enforce a mechanical ban on punctuation or sentence structures.
+- Do not enforce a mechanical ban on punctuation or sentence structures, except one that the author's own style rules state.
 - Prefer a focused edit over a wholesale rewrite.
 - For a prose-only editing request, return the revised text unless commentary is requested. When this skill supports a larger task, preserve that task's required explanation, evidence, and delivery format.
 - For a review, report findings without rewriting unless the user also asked for edits.

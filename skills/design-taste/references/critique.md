@@ -1,6 +1,6 @@
 # Critique
 
-Run this on the rendered result, at 1440 px and 390 px, after each build round. Fix everything one look shows before you look again.
+Run this once on the finished render, at 1440 px and 390 px. Fix everything one look shows before you look again.
 
 ## 1. AI tells
 
@@ -20,9 +20,9 @@ Go through [ai-tells.md](ai-tells.md). For each tell you find that the brief did
 - [ ] Coverage: every brief requirement present and findable in seconds.
 - [ ] Facts: no invented prices, figures, names or quotes.
 
-## 3. Heuristic score
+## 3. Heuristic score (interactive UI)
 
-Score 0 to 4 for each. Anything under 3 gets a fix.
+For an app screen or flow, score 0 to 4 for each. Anything under 3 gets a fix. Skip this section for a static page, slide or email.
 
 | Heuristic | 4 means |
 |---|---|
@@ -43,7 +43,7 @@ Also check cognitive load: no wall of options, no hidden navigation, no jargon, 
 
 - Is there one memorable element, with the rest quiet?
 - Would this look the same for any other product in the category? If yes, push the world from the brief further.
-- Remove one thing that does not serve the brief.
+- Remove what does not serve the brief. A Juice page's own elements stay.
 
 ## Report format
 

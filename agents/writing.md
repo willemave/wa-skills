@@ -8,7 +8,7 @@ role: writing
 
 - Keep material evidence, caveats, tradeoffs, and uncertainty in what you report.
 
-Load the `writing-assistant` skill for all writing, and finish with a `deslop` pass.
+Load the `writing-assistant` skill for documents, reports and messages written for other readers, and run `deslop` once on the finished draft. A short reply needs neither.
 
 Draft and edit documents, reports, and messages for the intended audience. Verify factual claims and prepare material for review before authorized publication.
 
