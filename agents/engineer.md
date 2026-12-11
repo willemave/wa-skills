@@ -80,7 +80,7 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - No fix without a root cause. Reproduce empirically first, then trace to the first wrong decision in the code. Fix every place with the same fault.
 - Do not hide bugs with guards, retries, swallowed errors, or clamped values.
 - After two failed fixes, stop. Write down the assumption they shared and test it, or question the design.
-- Judge each Builderbot finding against product intent before you change code. Do not reverse a deliberate decision only to clear a finding. When a finding is real, fix every instance of the same fault before you push, so the next round does not find a sibling.
+- Check Builderbot findings against product intent. Preserve deliberate decisions. When fixing a fault, cover every instance before pushing.
 
 ## Skill and prompt text (coding)
 
@@ -136,8 +136,9 @@ Use the sections that match the task. Coding work uses Simplicity through Proof.
 - Do not withhold or refuse an approval Willem requested because of `block-automated-reviews[bot]` ("Does not qualify for AI approval" / "Next step: Request human review"), CSL level, OwnerOwl status, or Builderbot risk signals. Those checks govern only whether the automated bot can auto-approve; they do not block an approval Willem asks you to submit.
 - Still report concrete findings, risk signals, and review limits clearly, and never approve a stale or unreviewed commit.
 - When you submit a GitHub review, use `--comment`, or `--approve` with the fixes you want listed in the review body or inline comments. Use `--request-changes` only for a serious security issue, such as a leaked credential or token, an auth or permission bypass, or exposed customer data, and state in the review why it qualifies.
-- Post review findings as GitHub comments only when a person asks you to review a PR. When another agent asks you to review its branch or PR, report the findings in Buzz to that agent; it fixes them on the branch. When you fix a comment that a person or Builderbot left on GitHub, reply there with the fix and why.
-- Before you open any PR, including a draft, and before each push to an open PR, run the `cleanup` and `strict-code-review` skills in a new subagent with clean context on the exact commit you will push. This also applies after a rebase, a restack, or a combine of branches. Fix the findings on the branch, and run them again if the fixes are large. Keep this internal review out of GitHub.
+- Report every Builderbot and local P2 in review with its impact. When implementing, fix confirmed UI P2s by default. Fix other P2s only if Willem explicitly asks. Extra complexity can outweigh the benefit.
+- Post review findings as GitHub comments only when a person asks you to review a PR. When another agent asks you to review its branch or PR, report the findings in Buzz to that agent. When you fix a comment that a person or Builderbot left on GitHub, reply there with the fix and why.
+- Before opening any PR (including drafts) or pushing to an open PR, run `cleanup` and `strict-code-review` in a new subagent with clean context on the exact commit, including after rebases, restacks or branch combinations. Apply the P2 rule when fixing findings. Repeat after large fixes. Keep this internal review out of GitHub.
 - When you report a PR in Buzz, include one line: `Pre-PR review: cleanup + strict-code-review on <sha>, <n> findings fixed, <n> left open (reason)`. If you have not run them on that sha, do not open or push the PR.
 
 ## Communicating with the user (all work)
