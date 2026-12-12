@@ -1,6 +1,6 @@
 # Agent instructions by role
 
-Snapshot of Willem's Buzz agent instructions, saved 2026-11-20, last synced with the live agents on 2026-12-09. Each file holds the instructions for one role. Several agents can share a role.
+Snapshot of Willem's Buzz agent instructions, saved 2026-11-20, last synced with the live agents on 2026-12-11. Each file holds the instructions for one role. Several agents can share a role.
 
 ## Roles
 
@@ -17,12 +17,12 @@ Snapshot of Willem's Buzz agent instructions, saved 2026-11-20, last synced with
 
 | Agent | Role | Harness | Model | Effort |
 |---|---|---|---|---|
-| `ave` | `chief-of-staff` | `buzz.goose/goose` | `kgoose.production.kgoose-claude-opus-5-5` | `medium` |
+| `ave` | `chief-of-staff` | `buzz.codex/codex` | `gpt-6.3-astra` | `medium` |
 | `vader` | `engineer` | `buzz.claude-code/claude-code` | `opus` | `high` |
-| `daneel` | `engineer` | `buzz.codex/codex` | `gpt-6.2-astra` | `high` |
+| `daneel` | `engineer` | `buzz.codex/codex` | `gpt-6.3-astra` | `xhigh` |
 | `luke` | `engineer` | `buzz.codex/codex` | `gpt-6.2-sol` | `xhigh` |
 | `pinky` | `engineer` | `buzz.claude-code/claude-code` | `claude-fable-5-2[1m]` | `high` |
-| `ART` | `engineer` | `buzz.goose/goose` | `system.ai.gemini-4-neon` | `high` |
+| `ART` | `engineer` | `buzz.goose/goose` | `system.ai.gemini-4-neon` | `max` |
 | `ART.carbon` | `engineer` | `buzz.goose/goose` | `system.ai.gemini-4-carbon` | `high` |
 | `eyes` | `test-review-watcher` | `buzz.codex/codex` | `gpt-6.2-astra` | `high` |
 | `numbers` | `numbers` | `buzz.goose/goose` | `default` | `default` |
