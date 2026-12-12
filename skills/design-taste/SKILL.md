@@ -93,7 +93,7 @@ A plan you would reach for any similar brief is a default. In a plan of your own
 - Icons from one real library or authored SVG, one stroke weight. No emoji or Unicode glyphs as an icon system.
 
 ### Quality floor (build it; do not announce it)
-- Responsive from 1440 px down to 375 px with the real copy; nothing overflows.
+- Design for the form factors your audience uses. As space changes, keep real content readable and controls reachable without clipping or unintended scrolling.
 - Every state: hover, active, focus, disabled, loading, error, empty.
 - Visible keyboard focus, correct heading order, labels and alt text, a working Tab order.
 - No layout shift; images have dimensions.
@@ -103,7 +103,7 @@ A plan you would reach for any similar brief is a default. In a plan of your own
 
 You are not done until you have looked at the render.
 
-1. Screenshot every screen at desktop (1440 px) and phone (390 px) width, top to bottom. Batch the checks: fix everything one look shows, then look again.
+1. Inspect representative screens and states across multiple relevant form factors. Resize between them to catch awkward wrapping, overflow and layout changes. Fix what you find, then look again.
 2. Compare it with the Juice page and the references. Fix what does not match.
 3. When the build is finished, run the checks in [references/critique.md](references/critique.md) once: the AI tells, the quality floor, and for interactive UI a short heuristic score.
 4. Remove what does not serve the brief. A Juice page's own elements stay.

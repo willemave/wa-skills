@@ -1,6 +1,6 @@
 # Critique
 
-Run this once on the finished render, at 1440 px and 390 px. Fix everything one look shows before you look again.
+Review the finished render across the form factors chosen for the brief. Pay particular attention to where the layout reflows. Fix everything one look shows before you look again.
 
 ## 1. AI tells
 
