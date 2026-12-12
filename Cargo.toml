@@ -1,7 +1,7 @@
 [workspace]
 # List every Rust tool in tools/ here. scripts/sync_agents.py links each tools/<name> binary.
 resolver = "3"
-members = ["crates/wa-tool", "tools/codex-image", "tools/exa-search", "tools/juice", "tools/reddit-cli", "tools/x-cli"]
+members = ["crates/wa-tool", "tools/codex-image", "tools/exa-search", "tools/juice", "tools/notes-cli", "tools/reddit-cli", "tools/x-cli"]
 
 [workspace.package]
 edition = "2024"

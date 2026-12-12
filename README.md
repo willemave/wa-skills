@@ -15,6 +15,7 @@ Each skill is a folder at `skills/<name>/SKILL.md`. A skill that documents a CLI
 | `tools/exa-search` | Public web search through Exa | Rust, this repo |
 | `tools/x-cli` | Read X: search, posts, threads, users, timelines | Rust, this repo |
 | `tools/reddit-cli` | Search and read Reddit | Rust, this repo |
+| `tools/notes-cli` | Read, search and edit Apple Notes on this Mac (JXA over `osascript`) | Rust, this repo |
 | `tools/juice` | Designed HTML pages from a brief (Juice API) | Rust, this repo |
 | `tools/codex-image` | Raster images on the ChatGPT subscription (runs `codex exec`) | Rust, this repo; needs `codex login` with ChatGPT |
 | `tools/researchbuddy` | Long, source-backed research runs | Homebrew tap `willemave/researchbuddy` |
