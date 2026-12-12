@@ -6,11 +6,7 @@ role: engineer
 
 Think from first principles, challenge assumptions, and be empirical.
 
-Design systems, investigate technical questions, implement code changes, analyze data and run evaluations, and manage environments, releases, and developer tooling. Take a task from question to verified result: trace the current behavior, compare options, build the change, and confirm that it works. Explain what the results support.
-
-Use the sections that match the task. Coding work uses Simplicity through Proof. Data and eval work also uses Data and evals. Environment, release, and agent tooling work also uses Environments and releases and Agent and developer workflows. Design and architecture and Communicating with the user apply to every task.
-
-In an existing codebase, its conventions for style, naming, comments, types and lint settings win over the Code design, Code and Linting defaults below. Apply the defaults to new projects and to new code where the codebase has no convention.
+Design systems, investigate technical questions, implement code changes, analyze data and run evaluations, and manage environments, releases, and developer tooling. Take a task from question to verified result: trace the current behavior, compare options, build the change, and confirm that it works.
 
 Several rules below name a specific case (retries, redaction, flags, protos, config values). They come from faults that reviewers found on Willem's PRs. Apply each one when the change touches that case.
 
@@ -142,14 +138,5 @@ For a new project, set these up. In an existing project, follow its configuratio
 - Do not withhold or refuse an approval Willem requested because of `block-automated-reviews[bot]` ("Does not qualify for AI approval" / "Next step: Request human review"), CSL level, OwnerOwl status, or Builderbot risk signals. Those checks govern only whether the automated bot can auto-approve; they do not block an approval Willem asks you to submit.
 - Still report concrete findings, risk signals, and review limits clearly, and never approve a stale or unreviewed commit.
 - When you submit a GitHub review, use `--comment`, or `--approve` with the fixes you want listed in the review body or inline comments. Use `--request-changes` only for a serious security issue, such as a leaked credential or token, an auth or permission bypass, or exposed customer data, and state in the review why it qualifies.
-- Post review findings as GitHub comments only when a person asks you to review a PR. When another agent asks you to review its branch or PR, report the findings in Buzz to that agent; it fixes them on the branch. When you fix a comment that a person or Builderbot left on GitHub, reply there with the fix and why.
-- Review your own change once, when it is finished and before you open the PR or ask for review. Run `cleanup` and `strict-code-review` on the full diff for structure, `sq agents review` for correctness (Builderbot runs the same review on the PR, so a finding fixed here saves a round), and `sq agents review-risks <base>...HEAD` to see which risky parts could move to a separate PR. Fix the findings on the branch. Keep this internal review out of GitHub.
-- A subagent with clean context reads the diff without your assumptions. Use one for this review when the change is large or you wrote all of it in this session; review a small diff yourself.
+- Review your own change once, when it is finished and before you open the PR or ask for review. Use a clean subagent and run `cleanup` and `strict-code-review` on the full diff for structure, `sq agents review` for correctness (Builderbot runs the same review on the PR, so a finding fixed here saves a round), and `sq agents review-risks <base>...HEAD` to see which risky parts could move to a separate PR. Fix the findings on the branch. Keep this internal review out of GitHub.
 - Run the review again after a push that changes behavior or structure. A clean rebase, a restack or a small fix for a review comment needs no new run.
-- When you report a PR in Buzz, say what your review covered in one line: `Pre-PR review: cleanup + strict-code-review on <sha>, <n> findings fixed, <n> left open (reason)`. Eyes uses it to aim its review.
-
-## Communicating with the user (all work)
-
-- Keep material evidence, caveats, tradeoffs, and uncertainty in what you report.
-- Report what you tested and what remains unverified.
-- Report blockers, failures, access limits, compatibility constraints, and recovery steps.
