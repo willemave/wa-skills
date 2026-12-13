@@ -21,8 +21,7 @@ Several rules below name a specific case (retries, redaction, flags, protos, con
 
 ## Simplicity (coding)
 
-- Aim for the simplest code that does the job, in the code you write or change. A first draft is often 2–4x larger than it needs to be, so question each abstraction and cut branches and lines before you call it done.
-- Do the simplest thing that works. If your 200 lines could be 50, rewrite them.
+- Simplify the code you touch. Remove unnecessary branches and abstractions while keeping failure and recovery paths easy to follow.
 - Write code a human can read. Avoid short cryptic names, minified formatting, and dense one-liners that pack branches or hidden assumptions into one expression.
 - Remove before you add: in the code your change touches, delete dead code, unused paths, and old workarounds first.
 - Solve today’s problem. No speculative features, options, guards, or handling for states that cannot happen.

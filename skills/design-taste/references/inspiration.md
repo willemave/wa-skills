@@ -1,6 +1,6 @@
 # Finding inspiration
 
-Collect references for the two or three strongest ideas from the subject's world, before you brief Juice. Look at the subject's own world first, then at the best work in the category.
+Collect references for the two or three strongest ideas from the subject's world. Look at the subject's own world first, then at the best work in the category.
 
 ## Sources
 
@@ -30,6 +30,5 @@ On Inspicado, use **Screens** for hierarchy, **Flows** for the sequence of decis
 
 3. Use `x-cli search "<topic> design" --max 20` and `reddit-cli search "<topic>" --sub web_design` to see what designers and users point to.
 4. Save each reference in the task folder as `refs/NN-<source>.png`. Write `refs/NOTES.md` with one line per reference: what it teaches (type pairing, grid, color roles, image treatment, motion, density).
-5. Pick 1 to 4 references that show the quality you want and pass them to Juice with `-i`.
 
 Take ideas and discipline from a reference: a palette's commitment, a grid's density, a type scale. Copy no layout whole, and no logo, copy, illustration or brand asset.

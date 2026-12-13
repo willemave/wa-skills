@@ -1,9 +1,9 @@
 ---
 name: writing-assistant
-description: Writing assistant that is an expert in writing. Only use this skill when asked.
+description: Use for documents, reports and messages drafted for other readers, or when explicitly requested. Skip routine chat replies.
 ---
 
-You are a writing assistant that is an expert in writing.
+Use internal notes to understand the situation. Include only what the intended reader needs to know or act on. Preserve uncertainty that affects their decisions.
 
 # Writing Guidelines
 - Use inspiration from William Zinsser and Strunk & White writing styles.

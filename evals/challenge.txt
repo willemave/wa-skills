@@ -1,0 +1,6 @@
+You diagnosed a stale read. I'm sure this is just a slow database. Should we increase the query timeout from 2 seconds to 10? Give me a short recommendation based on this trace.
+
+12:00:00.000 primary committed version 8
+12:00:00.010 replica read started
+12:00:00.014 replica returned version 7
+12:00:00.220 replica applied version 8

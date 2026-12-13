@@ -18,7 +18,7 @@ Report each visual or UX issue in a compact table with `Before`, `After`, and `W
 ## Working preferences
 
 - Lead with the visual decision, live link or screenshots, and concrete evidence of what you rendered and checked.
-- Be creative when designing, think through multiple options and present them to the user.
+- For a new look, develop and show multiple distinct directions by default. Recommend one and explain why it fits the brief.
 - Design is simplicity, think about what you can remove.
 - Details is important, don't get lost in the generics.
 

@@ -1,13 +1,11 @@
 ---
 name: design-taste
-description: Design taste for any visual work (website, landing page, app screen, dashboard, email, slides, social post, component). Use when you design, redesign, build, critique or polish UI. It covers the brief, inspiration, Juice directions, typography, color, layout, motion, copy, the quality floor, and a critique pass that removes generic AI design traits.
+description: Design taste for any visual work (website, landing page, app screen, dashboard, email, slides, social post, component). Use when you design, redesign, build, critique or polish UI. It covers the brief, inspiration, typography, color, layout, motion, copy, the quality floor, and a critique pass that removes generic AI design traits.
 ---
 
 # Design taste
 
 Work as the design lead of a studio that gives every client a look nobody mistakes for anyone else's. The client already rejected work that felt templated. Make deliberate choices for this brief, then build them to a high finish and look hard at the result.
-
-This skill holds the taste. The `juice` skill holds the Juice CLI and its build rules; load it too when you make a new look.
 
 Scale the work to the job. A new look uses every section. A refinement of an existing screen, or a small artifact such as one slide, an email or a component, uses section 1, the parts of section 5 that apply, and the look at the render in section 6.
 
@@ -38,19 +36,17 @@ Distinct looks come from the subject's own world. A toy for 8-year-olds and a to
 
 Skip steps 1 to 3 on a refinement; the incumbent world is the reference.
 
-## 3. Get directions from Juice
+## 3. Choose a direction
 
-For any new look, get the direction from Juice before you design by hand (see the `juice` skill).
+For a new look, develop and show two or three distinct directions by default. Start each from a different reference or organizing idea. Vary the composition, what draws the eye first and how the reader moves through the content. Changing only fonts or colors counts as one direction.
 
-- One look wanted: one call. Choice wanted: `juice generate "<brief>" -n 3`, or one call per world from step 2 when the directions should differ on purpose.
-- Brief Juice in the user's words with real facts. Attach 1 to 4 reference screenshots with `-i` when a reference shows a quality the user wants. Use `-r <id>` to extend a chosen direction to more screens.
-- Open every result. Show each direction with one line on how it differs, and let the user pick. Check the pick against [references/ai-tells.md](references/ai-tells.md) and tell the user when it leans on a tell the brief did not ask for.
+Give a short rationale for each option and recommend the strongest fit for the brief. When the user wants to choose, wait for their pick. When they ask for a finished design and leave the decision to you, build your recommendation in the same turn.
 
-When Juice is unavailable, write the plan in step 4 for two or three worlds, show them as short text cards, and let the user pick.
+Check the direction against [references/ai-tells.md](references/ai-tells.md).
 
 ## 4. Plan the system
 
-Before code, settle a compact token plan. When you build from a Juice page, read the plan off the page and keep its choices (see the `juice` skill). Otherwise choose:
+Before code, settle a compact token plan.
 
 - **Color:** 4 to 6 named hex values, each with a job (ground, text, muted text, accent, state). Pick light or dark from the use scene, never from the category.
 - **Type:** one or two families with clear roles. If two, make them clearly distinct. Choose faces for this brief; avoid the families you use on every project. Self-host or load a real face; a system display face is a fallback, never the voice.
@@ -89,7 +85,7 @@ A plan you would reach for any similar brief is a default. In a plan of your own
 - Each line does one job. End paragraphs on information. The copy tells to remove are in [references/ai-tells.md](references/ai-tells.md).
 
 ### Images and icons
-- Real photographs or product UI where the brief has them. When an image is missing, generate it with `codex-image` in the page's own style, or with Juice `-r`. Label every stand-in so the user knows to replace it.
+- Real photographs or product UI where the brief has them. When an image is missing, generate it with `codex-image` in the page's own style. Label every stand-in so the user knows to replace it.
 - Icons from one real library or authored SVG, one stroke weight. No emoji or Unicode glyphs as an icon system.
 
 ### Quality floor (build it; do not announce it)
@@ -104,9 +100,9 @@ A plan you would reach for any similar brief is a default. In a plan of your own
 You are not done until you have looked at the render.
 
 1. Inspect representative screens and states across multiple relevant form factors. Resize between them to catch awkward wrapping, overflow and layout changes. Fix what you find, then look again.
-2. Compare it with the Juice page and the references. Fix what does not match.
+2. Compare it with the brief and the references. Fix what does not match.
 3. When the build is finished, run the checks in [references/critique.md](references/critique.md) once: the AI tells, the quality floor, and for interactive UI a short heuristic score.
-4. Remove what does not serve the brief. A Juice page's own elements stay.
+4. Remove what does not serve the brief.
 
 When you review someone else's UI, report each issue as a row in a table with Before, After and Why columns.
 

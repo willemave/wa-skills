@@ -43,7 +43,7 @@ Also check cognitive load: no wall of options, no hidden navigation, no jargon, 
 
 - Is there one memorable element, with the rest quiet?
 - Would this look the same for any other product in the category? If yes, push the world from the brief further.
-- Remove what does not serve the brief. A Juice page's own elements stay.
+- Remove what does not serve the brief.
 
 ## Report format
 

@@ -6,6 +6,8 @@ Willem's shared agent skills, guidance and CLI tools.
 
 Each skill is a folder at `skills/<name>/SKILL.md`. A skill that documents a CLI sits with its tool, at `tools/<name>/SKILL.md`. Edit skills here; the sync links each folder into `~/.agents/skills`, which Codex and Claude Code read.
 
+[Skill evals](evals/README.md) pair sample requests with pass criteria for design, engineering and writing.
+
 ## Agent guidance and CLI tools
 
 `AGENTS.md` holds the core guidance. Each folder under `tools/` adds one CLI:
@@ -16,7 +18,7 @@ Each skill is a folder at `skills/<name>/SKILL.md`. A skill that documents a CLI
 | `tools/x-cli` | Read X: search, posts, threads, users, timelines | Rust, this repo |
 | `tools/reddit-cli` | Search and read Reddit | Rust, this repo |
 | `tools/notes-cli` | Read, search and edit Apple Notes on this Mac (JXA over `osascript`) | Rust, this repo |
-| `tools/juice` | Designed HTML pages from a brief (Juice API) | Rust, this repo |
+| [`tools/juice`](tools/juice/README.md) | Designed HTML pages from a brief (Juice API) | Rust, this repo |
 | `tools/codex-image` | Raster images on the ChatGPT subscription (runs `codex exec`) | Rust, this repo; needs `codex login` with ChatGPT |
 | `tools/researchbuddy` | Long, source-backed research runs | Homebrew tap `willemave/researchbuddy` |
 | `tools/cua-driver` | Native desktop apps and logged-in browser tasks | Cua Driver installer; grant its macOS permissions |
