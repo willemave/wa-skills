@@ -405,7 +405,7 @@ fn search(query: &str, folder: Option<&str>, titles_only: bool, max: usize) -> V
         })
         .collect();
     // Stable sort keeps newest first among notes with the same number of title matches.
-    hits.sort_by(|a, b| b.0.cmp(&a.0));
+    hits.sort_by_key(|hit| std::cmp::Reverse(hit.0));
     hits.into_iter().take(max).map(|(_, note)| note).collect()
 }
 
