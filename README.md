@@ -19,8 +19,7 @@ Each skill is a folder at `skills/<name>/SKILL.md`. A skill that documents a CLI
 | `tools/juice` | Designed HTML pages from a brief (Juice API) | Rust, this repo |
 | `tools/codex-image` | Raster images on the ChatGPT subscription (runs `codex exec`) | Rust, this repo; needs `codex login` with ChatGPT |
 | `tools/researchbuddy` | Long, source-backed research runs | Homebrew tap `willemave/researchbuddy` |
-| `tools/surf` | The user's logged-in Chrome | npm `surf-cli`; load the Chrome extension it prints |
-| `tools/cua-driver` | Native desktop apps | Cua Driver installer; grant its macOS permissions |
+| `tools/cua-driver` | Native desktop apps and logged-in browser tasks | Cua Driver installer; grant its macOS permissions |
 
 A tool folder can hold:
 
@@ -44,4 +43,4 @@ After you change any tool, run `./scripts/check.sh` (format, clippy, tests). The
 python3 scripts/sync_agents.py
 ```
 
-It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`. Then it runs `scripts/install_rust.sh` and every `tools/<name>/install.sh`, which install Rust, Codex, surf, Cua Driver and researchbuddy only when they are missing, and print any step left for a person (the surf Chrome extension, Cua Driver permissions, `codex login`). Then it runs `cargo build --release` and links each Rust tool from `target/release` into `~/.local/bin`, and each skill folder (`skills/<name>` and `tools/<name>`, when it has a `SKILL.md`) into `~/.agents/skills`. It never replaces a real file or folder with a link; it prints `skipped` instead.
+It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block in Codex's `~/.codex/AGENTS.md`, Claude Code's `~/.claude/CLAUDE.md`, Gemini CLI's `~/.gemini/GEMINI.md`, and Goose's `~/.config/goose/AGENTS.md`. Then it runs `scripts/install_rust.sh` and every `tools/<name>/install.sh`, which install Rust, Codex, Cua Driver and researchbuddy only when they are missing, and print any step left for a person (Cua Driver permissions, `codex login`). Then it runs `cargo build --release` and links each Rust tool from `target/release` into `~/.local/bin`, and each skill folder (`skills/<name>` and `tools/<name>`, when it has a `SKILL.md`) into `~/.agents/skills`. It never replaces a real file or folder with a link; it prints `skipped` instead.

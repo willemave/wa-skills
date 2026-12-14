@@ -20,13 +20,12 @@ On Inspicado, use **Screens** for hierarchy, **Flows** for the sequence of decis
 ## Method
 
 1. Search with `exa-search` for the subject's world and the category, for example `exa-search "1970s Swiss railway timetable design"` or `exa-search "best developer tool landing page 2026" --max-results 10`.
-2. Open galleries and pages in the user's Chrome with `surf` and screenshot the parts that matter:
+2. Open public galleries with `agent-browser` and screenshot the parts that matter (or use `cua-driver` when a site needs the user's logged-in Chrome):
 
    ```sh
-   export SURF_SESSION="design-<task>"
-   surf session.ensure "$SURF_SESSION" about:blank
-   surf go "https://www.siteinspire.com/websites?categories=..." && surf wait.ready
-   surf screenshot --fullpage --full --output "$PWD/refs/01-siteinspire.png"
+   agent-browser --session "design-<task>" open "https://www.siteinspire.com/websites?categories=..."
+   agent-browser --session "design-<task>" wait --load networkidle
+   agent-browser --session "design-<task>" screenshot --full "$PWD/refs/01-siteinspire.png"
    ```
 
 3. Use `x-cli search "<topic> design" --max 20` and `reddit-cli search "<topic>" --sub web_design` to see what designers and users point to.
