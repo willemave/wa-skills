@@ -6,14 +6,16 @@ Collect references for the two or three strongest ideas from the subject's world
 
 | Need | Where |
 |---|---|
-| Real app screens and flows | Mobbin (needs login; MCP `mobbin` in Claude Code), Refero |
-| Landing pages and sites | Recent (formerly Godly), Awwwards, One Page Love, SiteInspire, Land-book, Minimal Gallery, Lapa Ninja |
+| Real app screens and flows | [Inspicado](https://inspicado.com/), Mobbin (needs login; MCP `mobbin` in Claude Code), Refero |
+| Landing pages and sites | [Inspicado](https://inspicado.com/), Recent (formerly Godly), Awwwards, One Page Love, SiteInspire, Land-book, Minimal Gallery, Lapa Ninja |
 | Moodboards, print, objects | Savee, Are.na, Cosmos |
 | Type in use | Typewolf, Fonts In Use |
 | Motion and interaction | Devouring Details, Rauno Freiberg and Emil Kowalski's sites |
 | The subject's own world | museum archives, packaging, signage, manuals, magazines and maps from the field |
 
 SiteInspire and One Page Love offer free MCP servers. Mobbin and Refero are paid.
+
+On Inspicado, use **Screens** for hierarchy, **Flows** for the sequence of decisions, **UI Elements** for individual controls and **Sites** for page structure. For example, when designing checkout, follow a flow to see when shipping costs appear and how the total changes.
 
 ## Method
 

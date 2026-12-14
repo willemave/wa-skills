@@ -34,7 +34,7 @@ Distinct looks come from the subject's own world. A toy for 8-year-olds and a to
 1. Know what makes this product different, and the audience's real scene: who, where, what light, what device.
 2. Name the **rut**: the page this category always ships. Name its obvious opposite too. Both are off the list.
 3. Find things the audience knows by heart from its world (five to seven gets past the obvious ones): print, signage, packaging, places, rituals, notation, publications, interfaces it reads daily. For each, note its colors, its type voice, and the one detail that makes it recognizable. When most of the list shares one material, dig further.
-4. Collect 6 to 12 visual references for the strongest two or three ideas. Sources and method are in [references/inspiration.md](references/inspiration.md). Save screenshots and write one line per reference on what it teaches. Take ideas and discipline from references; copy no layout, logo, copy or brand asset.
+4. Collect 6 to 12 visual references for the strongest two or three ideas. For apps and websites, browse [Inspicado](https://inspicado.com/) for real products that solve the same user task. More sources and the method are in [references/inspiration.md](references/inspiration.md). Save screenshots and write one line per reference on what it teaches. Take ideas and discipline from references; copy no layout, logo, copy or brand asset.
 
 Skip steps 1 to 3 on a refinement; the incumbent world is the reference.
 
