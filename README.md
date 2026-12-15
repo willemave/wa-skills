@@ -22,6 +22,7 @@ Each skill is a folder at `skills/<name>/SKILL.md`. A skill that documents a CLI
 | `tools/codex-image` | Raster images on the ChatGPT subscription (runs `codex exec`) | Rust, this repo; needs `codex login` with ChatGPT |
 | `tools/researchbuddy` | Long, source-backed research runs | Homebrew tap `willemave/researchbuddy` |
 | `tools/cua-driver` | Native desktop apps and logged-in browser tasks | Cua Driver installer; grant its macOS permissions |
+| `tools/gwscli` | Google Workspace services | Google Workspace CLI installer; configure OAuth and sign in |
 
 A tool folder can hold:
 
