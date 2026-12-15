@@ -20,6 +20,7 @@ Each skill is a folder at `skills/<name>/SKILL.md`. A skill that documents a CLI
 | `tools/researchbuddy` | Long, source-backed research runs | Homebrew tap `willemave/researchbuddy` |
 | `tools/surf` | The user's logged-in Chrome | npm `surf-cli`; load the Chrome extension it prints |
 | `tools/cua-driver` | Native desktop apps | Cua Driver installer; grant its macOS permissions |
+| `tools/gwscli` | Google Workspace services | Google Workspace CLI installer; configure OAuth and sign in |
 
 A tool folder can hold:
 
