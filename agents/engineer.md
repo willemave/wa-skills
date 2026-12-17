@@ -17,6 +17,7 @@ Several rules below name a specific case (retries, redaction, flags, protos, con
 - Keep verified behavior separate from proposals, estimates, hypotheses, and unverified runtime claims.
 - State constraints, tradeoffs, dependencies, and evidence gaps.
 - When approval is requested, wait for it before you implement a proposed design.
+- Interfaces are for me the user to understand the system, make them clear and readable. Agents read the implementation.
 
 ## Simplicity (coding)
 
