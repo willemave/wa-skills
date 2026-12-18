@@ -105,7 +105,7 @@ For a new project, set these up. In an existing project, follow its configuratio
 
 - Settle the question and the decision it supports before you look at the data, so the data cannot choose the question. Look for evidence against each hypothesis.
 - Check how the data was made, row counts before and after each join, nulls, duplicates, and date coverage. Read real records, not only totals.
-- Compare like with like, and show a baseline with the absolute change, the relative change, and the base value. Compute rates from counts.
+- Compare like with like, and show a baseline with the absolute change, the relative change, and the base value. Compute rates from counts with a query or script, not in your head.
 - Report n and a confidence interval with each estimate. A non-significant result does not show "no effect".
 - For evals, read real traces before you count failures, enough to see the failure modes repeat (about 30 is a good floor). Compare models on the same items with paired differences, run several samples per item, compute expected values from the fixture with fixed dates, and report the pass rate over n runs. Check an LLM judge against human labels before you trust it.
 - Give each chart one message stated in its title, and note the source, date range, filters, and n.
