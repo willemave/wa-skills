@@ -1,6 +1,6 @@
 ---
 name: design-taste
-description: Design taste for any visual work (website, landing page, app screen, dashboard, email, slides, social post, component). Use when you design, redesign, build, critique or polish UI. It covers the brief, inspiration, typography, color, layout, motion, copy, the quality floor, and a critique pass that removes generic AI design traits.
+description: Design taste for any visual work (website, landing page, app screen, dashboard, designed email layout, slides, social post, component). Use when you design, redesign, build, critique or polish UI. It covers the brief, inspiration, typography, color, layout, motion, copy, the quality floor, and a critique pass that removes generic AI design traits.
 ---
 
 # Design taste

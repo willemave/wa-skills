@@ -50,4 +50,5 @@ Keep UI motion under 300 ms except modals, drawers and toasts. Faster motion mak
 
 - One authored moment per page: a load sequence or one reveal. Skip the same entrance on every section.
 - Animate from a visible default so the page works without JavaScript and in screenshots.
+- For an authored animation, step through the rendered frames between keyframes and check continuity: no drift, clipping, warping or jumps, and contact points stay put (a planted foot does not slide until the next step).
 - `prefers-reduced-motion: reduce` removes movement and keeps opacity changes short.
