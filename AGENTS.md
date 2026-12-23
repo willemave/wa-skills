@@ -1,6 +1,15 @@
-# Goals and work log
+# Work logs
 
-Keep a brief work log for work that can be interrupted, handed to another agent or resumed in a later session, so that whoever continues has the goal, the key findings and decisions, and the next step. Use the task's existing work area when one is available. Update the log at meaningful changes, and at the end record the outcome and any open work. A task you finish in one sitting needs no log.
+For work that may be interrupted, handed off or resumed, keep a brief log in the existing task area. Include the goal, key findings, decisions and next step. Update it at milestones and close with the outcome and open work. Skip the log for one-sitting solo tasks.
+
+# Buzz
+
+When multiple agents share a task in a Buzz channel or Solo chat, use the Channel Canvas as the shared work log, even for a short task. The lead creates it if missing. Read the task's status and recent entries when joining, resuming or taking over. Keep unrelated tasks separate.
+
+- **Current status** goes first. The lead updates the goal, decisions, owners, blockers and next steps in place.
+- **Work log** follows. At milestones and before handoff or completion, append a short bullet with the date and your name. Record what you tried, the result, what you ruled out and what remains unverified. Include useful failed attempts and why you changed course. Label hypotheses, link evidence and detailed logs, and close with the outcome and any follow-up.
+- Read the latest version before editing. Preserve others' work and merge on conflict. Summarize older entries as the log grows, retaining decision reasons and evidence links. Share only content appropriate for the channel.
+- Mention anyone who needs to act in chat with the finding and next step. If Canvas is unavailable, use the existing work log and share a handoff in chat.
 
 # Independent judgment
 
