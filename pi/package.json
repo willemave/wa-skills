@@ -1,0 +1,9 @@
+{
+  "name": "wa-guidance",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "@earendil-works/pi-durable": "*"
+  },
+  "pi": { "extensions": [], "durable": ["./durable.ts"] }
+}

@@ -4,6 +4,8 @@
 1. Write AGENTS.md plus every tools/<name>/AGENTS.md between the wa-skills
    markers in each harness's global instruction file. Text outside the
    markers, such as the block that `sq agents` manages, stays as it is.
+   The `pi` command reads its file itself; Buzz's Pi agents get it from the
+   package in pi/, which this links and lists in Pi's settings.
 2. Run scripts/install_rust.sh and every tools/<name>/install.sh. Each one
    installs a third-party dependency when it is missing or too old.
 3. Build the Rust workspace and link each tools/<name> binary into ~/.local/bin.
@@ -13,6 +15,7 @@
 Usage: python3 scripts/sync_agents.py [--exclude TOOL ...]
 """
 import argparse
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -24,11 +27,14 @@ TOOLS = REPO / "tools"
 SKILLS = REPO / "skills"
 BIN_DIR = Path.home() / ".local/bin"
 SKILLS_DIR = Path.home() / ".agents/skills"
+PI_DIR = Path.home() / ".pi/agent"
+PI_PACKAGE_LINK = PI_DIR / "local-packages/wa-guidance"
 TARGETS = [
     Path.home() / ".config/goose/AGENTS.md",
     Path.home() / ".claude/CLAUDE.md",
     Path.home() / ".codex/AGENTS.md",
     Path.home() / ".gemini/GEMINI.md",
+    PI_DIR / "AGENTS.md",
 ]
 BEGIN = b"<!-- BEGIN wa-skills managed block (edit wa-skills/AGENTS.md, then run scripts/sync_agents.py) -->"
 END = b"<!-- END wa-skills managed block -->"
@@ -109,6 +115,19 @@ def sync_link(link, target):
     print(f"linked     {link} -> {target}")
 
 
+def register_pi_package():
+    """List the linked pi/ package in Pi's settings, where Buzz looks for Pi packages."""
+    settings_path = PI_DIR / "settings.json"
+    settings = json.loads(settings_path.read_text()) if settings_path.exists() else {}
+    packages = settings.setdefault("packages", [])
+    if str(PI_PACKAGE_LINK) in packages:
+        print(f"unchanged  {settings_path}")
+        return
+    packages.append(str(PI_PACKAGE_LINK))
+    settings_path.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n")
+    print(f"updated    {settings_path} (restart Buzz to load the package)")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sync wa-skills guidance, tools, and skills.")
     parser.add_argument(
@@ -146,6 +165,9 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(updated_text)
         print(f"updated    {target}")
+
+    sync_link(PI_PACKAGE_LINK, REPO / "pi")
+    register_pi_package()
 
     install_dependencies(excluded)
     # rustup installs into ~/.cargo/bin, which may not be on PATH in this shell yet.
