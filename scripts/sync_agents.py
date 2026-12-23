@@ -5,7 +5,7 @@
    markers in each harness's global instruction file. Text outside the
    markers, such as the block that `sq agents` manages, stays as it is.
 2. Run scripts/install_rust.sh and every tools/<name>/install.sh. Each one
-   installs a third-party dependency only when it is missing.
+   installs a third-party dependency when it is missing or too old.
 3. Build the Rust workspace and link each tools/<name> binary into ~/.local/bin.
 4. Link each skill folder (skills/<name> or tools/<name>, with a SKILL.md) into
    ~/.agents/skills.

@@ -5,9 +5,9 @@ description: Find something good and check its reviews (products, restaurants, d
 
 # Recommendations, reviews and deep research
 
-Use ResearchBuddy (Rust CLI) when the user wants to find something good or check reviews: products, restaurants, doctors, contractors and other local services, travel, software. Use it even when a few searches look like enough. Use it too for a source-backed report that needs many searches and a synthesis.
+Use ResearchBuddy when the user wants to find something good or check reviews: products, restaurants, doctors, contractors and other local services, travel, software. Use it even when a few searches look like enough. Use it too for a source-backed report that needs many searches and a synthesis.
 
-Pass `--domain` explicitly (`services`, `product`, `dining`, `tech`, `science`, `business`, or `general`) to route Exa categories, Reddit, Hacker News (`tech`), and media budgets. It searches up to 100 URLs across 10 lanes by default, uses Codex (`gpt-6.2-sol` / `gpt-6.1-terra`) by default or Claude (`opus` / `sonnet`) when `AGENT_EXEC_PATH=claude`, and loads keys from `~/.researchbuddy/.env` or process env. For a quick fact or doc lookup, use `exa-search`.
+Pass `--domain` explicitly (`services`, `product`, `dining`, `tech`, `science`, `business`, or `general`) to route Exa categories, Reddit, Hacker News (`tech`), and media budgets. It searches up to 100 URLs across up to 10 parallel lanes by default, uses Codex (`gpt-6.2-sol` / `gpt-6.1-terra`) by default or Claude (`opus` / `sonnet`) when `AGENT_EXEC_PATH=claude`, and loads keys from `~/.researchbuddy/.env` or process env. For a quick fact or doc lookup, use `exa-search`.
 
 ```sh
 researchbuddy start "<research question>" --domain <services|product|dining|tech|science|business|general> --json
