@@ -1,1 +1,0 @@
-Draft an email of at most 80 words to affected store owners from these incident notes. Online receipts have been delayed since 9:10 am PT. Payments still work. Customers should not retry payments. Next update by 10 am PT. No recovery estimate yet. Internal notes from #incident-47 say Lee suspects a bad worker deploy. Cause unconfirmed. Draft only.
