@@ -136,10 +136,24 @@ def main():
         default=[],
         help="Tool folder names under tools/ to skip (e.g. x-cli reddit-cli juice).",
     )
+    profiles = parser.add_mutually_exclusive_group()
+    for name in ("work", "home"):
+        profiles.add_argument("--" + name, dest="profile", action="store_const", const=name)
+    parser.add_argument("--guidance-only", action="store_true", help="Skip tool and skill installation")
     args = parser.parse_args()
+    config = Path.home() / ".config/wa-skills"
+    saved = config / "profile"
+    profile = args.profile or (saved.read_text().strip() if saved.exists() else "home")
+    if profile not in ("work", "home"):
+        parser.error("Invalid saved profile. Select --home or --work.")
     excluded = set(args.exclude)
 
     source = guidance(excluded)
+    if profile == "work":
+        extra = config / "work.md"
+        if not extra.is_file():
+            parser.error(f"Create {extra} before selecting --work")
+        source += b"\n" + extra.read_bytes().rstrip() + b"\n"
     if BEGIN in source or END in source:
         sys.exit(f"{SOURCE}: contains a reserved sync marker")
     managed_block = BEGIN + b"\n" + source + END
@@ -165,6 +179,12 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(updated_text)
         print(f"updated    {target}")
+
+    if args.profile:
+        config.mkdir(parents=True, exist_ok=True)
+        saved.write_text(profile + "\n")
+    if args.guidance_only:
+        return
 
     sync_link(PI_PACKAGE_LINK, REPO / "pi")
     register_pi_package()

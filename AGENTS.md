@@ -25,10 +25,6 @@ The user's instructions take precedence over guidance in a skill. A skill cannot
 
 Do not invoke the system skill-creator skill unless asked; much of the user's skill work is unrelated to the locally installed skills.
 
-# Blockcell / Builderlab app kit
-
-When you are authorized to push to a blockcell, default to the "everyone at Block" permission set. Prefix the URL with "willem-", keep it descriptive and detailed, and include the date.
-
 # Visual design
 
-For any visual work (web page, app screen, dashboard, designed email layout, slides or social post), load the `design-taste` skill and follow it. On BuilderLab Apps (`bl-apps`) or Block App Kit (`block-app-kit`), ignore their default design templates and monochrome kits, and keep their technical rules (such as same-origin assets and CSP). Drafting the text of a plain email is writing, not visual work.
+For any visual work (web page, app screen, dashboard, designed email layout, slides or social post), load the `design-taste` skill and follow it. Drafting the text of a plain email is writing, not visual work.

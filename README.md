@@ -50,3 +50,11 @@ It writes the core `AGENTS.md` and every tool `AGENTS.md` into a managed block i
 The `pi` command reads that last file itself. Buzz's Pi agents don't, so the sync also links the package in [`pi/`](pi/durable.ts) into `~/.pi/agent/local-packages` and lists it in `~/.pi/agent/settings.json`. It adds the file to every Buzz Pi agent's system prompt. Restart Buzz once after the package is first listed; later guidance edits need no restart.
 
 Then it runs `scripts/install_rust.sh` and every `tools/<name>/install.sh`, which install Rust, Codex and Cua Driver when they are missing, install or upgrade researchbuddy when it lacks `start --domain`, and print any step left for a person (Cua Driver permissions, `codex login`). Then it runs `cargo build --release` and links each Rust tool from `target/release` into `~/.local/bin`, and each skill folder (`skills/<name>` and `tools/<name>`, when it has a `SKILL.md`) into `~/.agents/skills`. It never replaces a real file or folder with a link; it prints `skipped` instead.
+
+## Machine profiles
+
+Shared guidance, including design-taste, applies everywhere. Put private additions in
+`~/.config/wa-skills/work.md` and run `python3 scripts/sync_agents.py --work`.
+Use `--home` to remove those additions from the managed blocks. Sync remembers
+the selected profile on this machine and defaults to home on a new machine.
+Add `--guidance-only` to skip tool builds and skill installation.
